@@ -136,7 +136,7 @@ y -= 26
 
 y = label(sx, y, "Contact")
 c.setFont("Mono", 7.1)
-for line in ["domagoj@coretech.hr", "+385 98 191 7958", "Zagreb, Croatia",
+for line in ["domagoj@knez.dev", "+385 98 191 7958", "Zagreb, Croatia",
              "knez.dev", "linkedin.com/in/dknez", "github.com/domknez"]:
     c.setFillColor(INK2)
     c.drawString(sx, y, line)
@@ -197,7 +197,7 @@ def sidebar_continued():
     c.drawString(M, TOP - 20, "Knez")
     c.setFont("Mono", 6.9)
     c.setFillColor(INK3)
-    c.drawString(M, TOP - 40, "domagoj@coretech.hr")
+    c.drawString(M, TOP - 40, "domagoj@knez.dev")
     c.drawString(M, TOP - 51, "knez.dev")
 
 
