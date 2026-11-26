@@ -146,8 +146,9 @@ y -= 12
 y = label(sx, y, "Skills")
 SKILLS = [
     ("Backend", "Python, Django, DRF, FastAPI, SQLAlchemy, Node.js, Nest.js, Hono, Java, Spring Boot"),
+    ("AI", "LLM agents, pydantic-ai, Azure OpenAI, MCP servers, RAG, pgvector, evals"),
     ("Frontend", "TypeScript, React, Next.js, RTK Query, D3.js"),
-    ("Data", "PostgreSQL, MySQL, OracleDB, Redis, Apache Solr"),
+    ("Data", "PostgreSQL, MySQL, OracleDB, Redis, Apache Solr, DuckDB"),
     ("Cloud & infra", "AWS, Azure, GCP, Cloudflare, Docker, Kubernetes, Terraform, Ansible"),
     ("Also", "REST, gRPC, SOAP, microservices, SAP Hybris, Camunda BPM"),
 ]
@@ -220,7 +221,8 @@ y = label(CX, y, "Profile", CW)
 y = para(CX, y,
          "Full-stack engineer, thirteen years across telecom, e-commerce, payments, insurance, SaaS, eSIM and "
          "industrial AI. Own consultancy since 2020: Python and Django on one side, TypeScript and React on "
-         "the other, AWS, Azure or GCP underneath.",
+         "the other, AWS, Azure or GCP underneath. Now also product owner on an industrial AI platform, and "
+         "lead engineer on the LLM agent inside it.",
          "Sans", 8.1, INK2, CW, 10.8, 10)
 
 
@@ -315,10 +317,12 @@ y = company(y, "CoreTech d.o.o.", "Owner & Consultant", "2020 — present",
             "Independent consultancy — long engagements, owning a slice of the product end to end.")
 y -= 2
 
-y = project(y, "MontBlancAI", "Lead engineer",
-            "Industrial AI platform cutting machine downtime and optimising maintenance. Full stack: "
-            "interface, backend services, and the Alpinist AI core.",
-            "Django · DRF · React · TypeScript · D3.js · PostgreSQL · Azure · Docker")
+y = project(y, "MontBlancAI", "Product owner & lead engineer",
+            "Industrial AI platform for machine downtime and maintenance. Own the backlog, priorities and "
+            "acceptance; lead engineer on Alpinist, the platform’s LLM agent — tool calling into the platform "
+            "over a purpose-built MCP server, retrieval across documents and tables, long-term memory, "
+            "user-written skills, scheduled reports.",
+            "Django · React · pydantic-ai · Azure OpenAI · pgvector · MCP · Azure · Docker")
 y = project(y, "Bondio", "Senior engineer",
             "eSIM connectivity API for travel businesses, IoT platforms and resellers, across 1000+ networks in 200+ "
             "countries. Backend services and the customer dashboard.",
