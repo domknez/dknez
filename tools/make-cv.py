@@ -221,8 +221,8 @@ y = label(CX, y, "Profile", CW)
 y = para(CX, y,
          "Full-stack engineer, thirteen years across telecom, e-commerce, payments, insurance, SaaS, eSIM and "
          "industrial AI. Own consultancy since 2020: Python and Django on one side, TypeScript and React on "
-         "the other, AWS, Azure or GCP underneath. Now also product owner on an industrial AI platform, and "
-         "lead engineer on the LLM agent inside it.",
+         "the other, AWS, Azure or GCP underneath. Now lead engineer on the LLM agent inside an industrial "
+         "AI platform, and product owner for the platform itself.",
          "Sans", 8.1, INK2, CW, 10.8, 10)
 
 
@@ -317,11 +317,11 @@ y = company(y, "CoreTech d.o.o.", "Owner & Consultant", "2020 — present",
             "Independent consultancy — long engagements, owning a slice of the product end to end.")
 y -= 2
 
-y = project(y, "MontBlancAI", "Product owner & lead engineer",
-            "Industrial AI platform for machine downtime and maintenance. Own the backlog, priorities and "
-            "acceptance; lead engineer on Alpinist, the platform’s LLM agent — tool calling into the platform "
+y = project(y, "MontBlancAI", "Lead engineer & product owner",
+            "Industrial AI platform for machine downtime and maintenance. Lead engineer on Alpinist, the "
+            "platform’s LLM agent — tool calling into the platform "
             "over a purpose-built MCP server, retrieval across documents and tables, long-term memory, "
-            "user-written skills, scheduled reports.",
+            "user-written skills, scheduled reports. Own the backlog, priorities and acceptance.",
             "Django · React · pydantic-ai · Azure OpenAI · pgvector · MCP · Azure · Docker")
 y = project(y, "Bondio", "Senior engineer",
             "eSIM connectivity API for travel businesses, IoT platforms and resellers, across 1000+ networks in 200+ "
