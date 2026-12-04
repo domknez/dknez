@@ -15,16 +15,13 @@
   --top-bg: #8E1F2F; --top-line: #7A1A28; --top-fg: #FFFFFF; --top-fg2: #F2C9D0;
   --top-btn: #FFFFFF; --top-on-btn: #8E1F2F; --top-hover: rgba(255,255,255,.12);
   --hero-bg: #8E1F2F; --hero-fg: #FFFFFF; --hero-fg2: #FBE7EA; --hero-line: #B5525F;
-  --hero-btn: #FFFFFF; --hero-on-btn: #8E1F2F; --hero-ghost: #C97A86;
-  --deep-bg: #2B0811; --deep-fg: #FFFFFF; --deep-fg2: #E3C3C9; --deep-line: #5A2230;
-  --tile: #8E1F2F; --badge: #2B0811;
+  --hero-btn: #FFFFFF; --hero-on-btn: #8E1F2F; --hero-ghost: #C97A86; --badge: #2B0811;
   --end-bg: #8E1F2F; --end-fg: #FFFFFF; --end-fg2: #FBE7EA; --end-line: #B5525F;
   --end-btn: #FFFFFF; --end-on-btn: #8E1F2F; --end-card: rgba(255,255,255,.08);
   --foot-bg: #2B0811; --foot-fg: #C9A9AF;
 
   /* the mark in each context: front of the band, back of the band */
   --top-mf: #2B0811; --top-mb: #62111F;
-  --tile-mf: #2B0811; --tile-mb: #62111F;
   --badge-mf: #8E1F2F; --badge-mb: #62111F;
   --foot-mf: #8E1F2F; --foot-mb: #62111F;
 
@@ -42,13 +39,10 @@
   --top-bg: #1C070D; --top-line: #2E0D16; --top-fg: #F7EAEC; --top-fg2: #C99AA3;
   --top-btn: #8E1F2F; --top-on-btn: #FFFFFF; --top-hover: rgba(255,255,255,.07);
   --hero-bg: #1C070D; --hero-fg: #FFFFFF; --hero-fg2: #E3C3C9; --hero-line: #4A1A25;
-  --hero-btn: #8E1F2F; --hero-on-btn: #FFFFFF; --hero-ghost: #5A2230;
-  --deep-bg: #8E1F2F; --deep-fg: #FFFFFF; --deep-fg2: #FBE3E7; --deep-line: #B5525F;
-  --tile: #2B0811; --badge: #8E1F2F;
+  --hero-btn: #8E1F2F; --hero-on-btn: #FFFFFF; --hero-ghost: #5A2230; --badge: #8E1F2F;
   --end-bg: #8E1F2F; --end-fg: #FFFFFF; --end-fg2: #FBE7EA; --end-line: #B5525F;
   --foot-bg: #140509; --foot-fg: #9C7A82;
   --top-mf: #8E1F2F; --top-mb: #62111F;
-  --tile-mf: #8E1F2F; --tile-mb: #62111F;
   --badge-mf: #2B0811; --badge-mb: #62111F;
   --body-w: 500;
   --shadow: 0 30px 80px rgba(0,0,0,.55);
@@ -62,13 +56,10 @@
     --top-bg: #1C070D; --top-line: #2E0D16; --top-fg: #F7EAEC; --top-fg2: #C99AA3;
     --top-btn: #8E1F2F; --top-on-btn: #FFFFFF; --top-hover: rgba(255,255,255,.07);
     --hero-bg: #1C070D; --hero-fg: #FFFFFF; --hero-fg2: #E3C3C9; --hero-line: #4A1A25;
-    --hero-btn: #8E1F2F; --hero-on-btn: #FFFFFF; --hero-ghost: #5A2230;
-    --deep-bg: #8E1F2F; --deep-fg: #FFFFFF; --deep-fg2: #FBE3E7; --deep-line: #B5525F;
-    --tile: #2B0811; --badge: #8E1F2F;
+    --hero-btn: #8E1F2F; --hero-on-btn: #FFFFFF; --hero-ghost: #5A2230; --badge: #8E1F2F;
     --end-bg: #8E1F2F; --end-fg: #FFFFFF; --end-fg2: #FBE7EA; --end-line: #B5525F;
     --foot-bg: #140509; --foot-fg: #9C7A82;
     --top-mf: #8E1F2F; --top-mb: #62111F;
-    --tile-mf: #8E1F2F; --tile-mb: #62111F;
     --badge-mf: #2B0811; --badge-mb: #62111F;
     --body-w: 500;
     --shadow: 0 30px 80px rgba(0,0,0,.55);
@@ -221,20 +212,6 @@ main { display: block; }
 .pt h3 { margin: 12px 0 10px; font-size: 25px; letter-spacing: -0.02em; }
 .pt p { font-size: 17px; line-height: 1.6; color: var(--fg2); }
 
-/* ---------- coretech ---------- */
-.shop { background: var(--deep-bg); color: var(--deep-fg); padding: 104px 0; }
-.shop__grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 96px; align-items: center; }
-.shop__tile {
-  aspect-ratio: 1; border-radius: 28px; background: var(--tile);
-  display: flex; align-items: center; justify-content: center;
-  --mf: var(--tile-mf); --mb: var(--tile-mb);
-}
-.shop .eyebrow { color: var(--deep-fg2); }
-.shop h3 { font-size: clamp(48px, 5.4vw, 68px); letter-spacing: -0.04em; line-height: 1; }
-.shop__tags { display: flex; gap: 10px; margin: 22px 0 22px; }
-.shop__tags .pill { border: 1px solid var(--deep-line); color: var(--deep-fg2); background: transparent; }
-.shop__body { font-size: 20px; line-height: 1.6; color: var(--deep-fg2); max-width: 680px; }
-
 /* ---------- building ---------- */
 .builds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
 .build { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; }
@@ -292,7 +269,6 @@ main { display: block; }
   .hero__grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; }
   .project { grid-template-columns: 220px minmax(0, 1fr); gap: 12px 40px; }
   .project .tech { grid-column: 2; justify-content: flex-start; }
-  .shop__grid { grid-template-columns: 240px minmax(0, 1fr); gap: 64px; }
 }
 @media (max-width: 980px) {
   .nav__burger { display: inline-flex; }
@@ -309,15 +285,13 @@ main { display: block; }
   .portrait { max-width: 340px; width: 100%; margin: 16px auto 0; }
   .points, .builds, .stack, .contact__grid { grid-template-columns: minmax(0, 1fr); }
   .points { gap: 36px; }
-  .shop__grid { grid-template-columns: 1fr; gap: 40px; }
-  .shop__tile { width: 200px; }
   .contact__grid { align-items: stretch; gap: 40px; }
 }
 @media (max-width: 620px) {
   :root { --gutter: 22px; }
   .nav { height: 72px; }
   html { scroll-padding-top: 84px; }
-  .band, .shop, .contact { padding: 72px 0; }
+  .band, .contact { padding: 72px 0; }
   .brand__name small { display: none; }
   .portrait__badge { left: -14px; width: 84px; height: 84px; border-radius: 20px; }
   .portrait__badge .fold { width: 56px; height: 56px; }
