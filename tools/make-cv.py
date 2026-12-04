@@ -177,9 +177,9 @@ y -= 12
 y = label(sx, y, "Skills", colour=S_INK3)
 SKILLS = [
     ("Backend", "Python, Django, DRF, FastAPI, SQLAlchemy, Node.js, Nest.js, Hono, Java, Spring Boot"),
-    ("AI", "LLM agents, pydantic-ai, Azure OpenAI, MCP servers, RAG, pgvector, evals"),
+    ("AI", "LLM agents, pydantic-ai, MCP servers, RAG, pgvector, evals"),
     ("Frontend", "TypeScript, React, Next.js, RTK Query, D3.js"),
-    ("Data", "PostgreSQL, MySQL, OracleDB, Redis, Apache Solr, DuckDB"),
+    ("Data", "PostgreSQL, MySQL, OracleDB, Redis, Apache Solr"),
     ("Cloud & infra", "AWS, Azure, GCP, Cloudflare, Docker, Kubernetes, Terraform, Ansible"),
     ("Also", "REST, gRPC, SOAP, microservices, SAP Hybris, Camunda BPM"),
 ]

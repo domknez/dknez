@@ -20,7 +20,7 @@ Other: REST, gRPC, SOAP, microservice architecture, SAP Hybris Commerce, Apache 
 Three siblings, all mine, all written in Rust and MIT licensed: one native process each,
 no browser engine, no idle CPU, no ads and no telemetry.
 
-- **dust**: an ultra-lightweight desktop music player for a streaming service and a personal
+- **dust**: a lightweight desktop music player for a streaming service and a personal
   library at once — Deezer and Navidrome/Subsonic — with AirPlay 2 streaming built in. Flow and
   recommendations, search, likes, queue, FLAC, Last.fm scrobbling, AirPlay 1 and 2 discovery.
   Source: https://github.com/domknez/dust
