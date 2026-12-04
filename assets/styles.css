@@ -1,6 +1,8 @@
 /* ---------- tokens: Fold, bordeaux tone on tone ----------
-   Light is the default. Dark follows the system unless the visitor picks
-   one with the toggle, which sets data-theme on <html>. */
+   The header, hero and contact are bordeaux in both themes; dark only
+   changes the content sections between them. Light is the default; dark
+   follows the system unless the visitor picks one with the toggle, which
+   sets data-theme on <html>. */
 :root {
   --sans: 'Urbanist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -33,34 +35,20 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #1C070D; --bg2: #24090F; --card: #2B0811; --line: #3A1620;
+  --bg: #1C070D; --bg2: #2A0B13; --card: #35101A; --line: #461A25;
   --fg: #F7EAEC; --fg2: #DCC6CB; --fg3: #B3979E;
   --acc: #E06A7E; --btn: #8E1F2F; --on-btn: #FFFFFF;
-  --top-bg: #1C070D; --top-line: #2E0D16; --top-fg: #F7EAEC; --top-fg2: #C99AA3;
-  --top-btn: #8E1F2F; --top-on-btn: #FFFFFF; --top-hover: rgba(255,255,255,.07);
-  --hero-bg: #1C070D; --hero-fg: #FFFFFF; --hero-fg2: #E3C3C9; --hero-line: #4A1A25;
-  --hero-btn: #8E1F2F; --hero-on-btn: #FFFFFF; --hero-ghost: #5A2230; --badge: #8E1F2F;
-  --end-bg: #8E1F2F; --end-fg: #FFFFFF; --end-fg2: #FBE7EA; --end-line: #B5525F;
   --foot-bg: #140509; --foot-fg: #9C7A82;
-  --top-mf: #8E1F2F; --top-mb: #62111F;
-  --badge-mf: #2B0811; --badge-mb: #62111F;
   --body-w: 500;
   --shadow: 0 30px 80px rgba(0,0,0,.55);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1C070D; --bg2: #24090F; --card: #2B0811; --line: #3A1620;
+    --bg: #1C070D; --bg2: #2A0B13; --card: #35101A; --line: #461A25;
     --fg: #F7EAEC; --fg2: #DCC6CB; --fg3: #B3979E;
     --acc: #E06A7E; --btn: #8E1F2F; --on-btn: #FFFFFF;
-    --top-bg: #1C070D; --top-line: #2E0D16; --top-fg: #F7EAEC; --top-fg2: #C99AA3;
-    --top-btn: #8E1F2F; --top-on-btn: #FFFFFF; --top-hover: rgba(255,255,255,.07);
-    --hero-bg: #1C070D; --hero-fg: #FFFFFF; --hero-fg2: #E3C3C9; --hero-line: #4A1A25;
-    --hero-btn: #8E1F2F; --hero-on-btn: #FFFFFF; --hero-ghost: #5A2230; --badge: #8E1F2F;
-    --end-bg: #8E1F2F; --end-fg: #FFFFFF; --end-fg2: #FBE7EA; --end-line: #B5525F;
     --foot-bg: #140509; --foot-fg: #9C7A82;
-    --top-mf: #8E1F2F; --top-mb: #62111F;
-    --badge-mf: #2B0811; --badge-mb: #62111F;
     --body-w: 500;
     --shadow: 0 30px 80px rgba(0,0,0,.55);
     color-scheme: dark;
