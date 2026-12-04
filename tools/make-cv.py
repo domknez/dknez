@@ -34,22 +34,23 @@ for name, file in [
     pdfmetrics.registerFont(TTFont(name, str(HERE / "fonts" / file)))
 
 # coretech Fold, bordeaux tone on tone: the site's light theme.
-# Main column is ink on white; the sidebar is the bordeaux field.
+# Main column is ink on white; the sidebar is oxblood, the darkest brand colour.
 INK   = HexColor("#1A0B10")
 INK2  = HexColor("#4F4145")
 INK3  = HexColor("#8A7A7E")
 ACC   = HexColor("#8E1F2F")
 LINE  = HexColor("#EADADC")
-BAND  = HexColor("#8E1F2F")
+BAND  = HexColor("#2B0811")
+BORDEAUX = HexColor("#8E1F2F")
 WHITE = HexColor("#FFFFFF")
-S_INK  = HexColor("#FFFFFF")   # sidebar text on bordeaux
+S_INK  = HexColor("#FFFFFF")   # sidebar text on oxblood
 S_INK2 = HexColor("#FBE7EA")
-S_INK3 = HexColor("#E8BCC4")
+S_INK3 = HexColor("#D9A7B1")
 OXBLOOD, WINE = HexColor("#2B0811"), HexColor("#62111F")
 
 
 def fold(x, y, size):
-    """The Fold mark, tone on tone, with its lower-left corner at (x, y)."""
+    """The Fold mark, bordeaux and wine, with its lower-left corner at (x, y)."""
     k = size / 200.0
     def poly(pts, colour):
         c.setFillColor(colour)
@@ -61,8 +62,8 @@ def fold(x, y, size):
         p.close()
         c.drawPath(p, stroke=0, fill=1)
     poly([(24, 24), (64, 64), (64, 136), (24, 176)], WINE)
-    poly([(24, 24), (176, 24), (160, 64), (64, 64)], OXBLOOD)
-    poly([(24, 176), (64, 136), (160, 136), (176, 176)], OXBLOOD)
+    poly([(24, 24), (176, 24), (160, 64), (64, 64)], BORDEAUX)
+    poly([(24, 176), (64, 136), (160, 136), (176, 176)], BORDEAUX)
 
 W, H = A4
 SIDE_W = 188.0
@@ -133,7 +134,7 @@ y = TOP
 
 photo = ROOT / "assets" / "portrait.jpg"
 if photo.exists():
-    ps = 86.0
+    ps = 78.0
     c.saveState()
     p = c.beginPath()
     p.roundRect(sx, y - ps, ps, ps, 10)
@@ -144,7 +145,7 @@ if photo.exists():
     dw, dh = iw * s, ih * s
     c.drawImage(img, sx - (dw - ps) / 2, y - ps - (dh - ps) * 0.82, dw, dh, mask=None)
     c.restoreState()
-    y -= ps + 32
+    y -= ps + 28
 
 c.setFont("Disp", 23)
 c.setFillColor(S_INK)
@@ -212,13 +213,18 @@ for lang, level in [("Croatian", "Native"), ("English", "Full professional"), ("
 
 
 
-fold(sx - 3, BOTTOM - 6, 26)
-c.setFont("SansBold", 8.6)
+# brand at the foot of the sidebar, one line, below the last list
+FOOT_Y, MARK = 24, 22
+last_baseline = y + 11
+clearance = (last_baseline - 3) - (FOOT_Y + MARK)
+assert clearance >= 10, "sidebar runs into the coretech footer (%.1f pt)" % clearance
+fold(sx - 3, FOOT_Y, MARK)
+c.setFont("SansBold", 9)
 c.setFillColor(S_INK)
-c.drawString(sx + 26, BOTTOM + 5, "coretech")
-c.setFont("Sans", 6.8)
+c.drawString(sx + 23, FOOT_Y + 8, "coretech")
+c.setFont("Sans", 7)
 c.setFillColor(S_INK3)
-c.drawString(sx + 26, BOTTOM - 4, "coretech.hr \u00b7 Zagreb")
+c.drawString(sx + 23 + pdfmetrics.stringWidth("coretech", "SansBold", 9) + 6, FOOT_Y + 8, "coretech.hr")
 
 # ───────────────────────── page flow ─────────────────────────
 def sidebar_continued():
