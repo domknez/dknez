@@ -1,6 +1,6 @@
 # Domagoj Knez
 
-> Full-stack software engineer based in Zagreb, Croatia. Thirteen years of professional experience (since 2013) across telecom, e-commerce, payments, insurance, accounting SaaS, construction ERP, eSIM connectivity and industrial AI. Owner and consultant at CoreTech d.o.o. since 2020.
+> Full-stack software engineer based in Zagreb, Croatia. Thirteen years of professional experience (since 2013) across telecom, e-commerce, payments, insurance, accounting SaaS, construction ERP, eSIM connectivity and industrial AI. Independent consultant since 2020, first as a sole trader and since 2023 through his own company, CoreTech d.o.o.
 
 Site: https://knez.dev/
 Contact: the address is published on the site; use the contact section at https://knez.dev/#contact

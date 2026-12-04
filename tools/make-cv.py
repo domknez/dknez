@@ -359,7 +359,7 @@ y -= 3
 y = label(CX, y, "Experience", CW)
 
 y = company(y, "CoreTech d.o.o.", "Owner & Consultant", "2020 — present",
-            "Independent consultancy — long engagements, owning a slice of the product end to end.")
+            "Independent consultancy: sole trader from 2020, CoreTech d.o.o. since 2023. Long engagements, owning a slice of the product end to end.")
 y -= 2
 
 y = project(y, "MontBlancAI", "Lead engineer & product owner",
