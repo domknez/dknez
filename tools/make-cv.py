@@ -81,7 +81,14 @@ c.setSubject("Curriculum vitae")
 c.setKeywords("full-stack engineer, Python, Django, TypeScript, React, AWS, Zagreb")
 
 
+GLUE = "\u2060"   # stands in for a space that must not break: inside a tech item
+                  # ("Azure OpenAI") and before its " ·" separator
+
+
 def wrap(text, font, size, width):
+    if " \u00b7 " in text:
+        items = [i.replace(" ", GLUE) for i in text.split(" \u00b7 ")]
+        text = (GLUE + "\u00b7 ").join(items)
     words, lines, cur = text.split(), [], ""
     for w in words:
         trial = (cur + " " + w).strip()
@@ -93,7 +100,7 @@ def wrap(text, font, size, width):
             cur = w
     if cur:
         lines.append(cur)
-    return lines
+    return [ln.replace(GLUE, " ") for ln in lines]
 
 
 def band(page_first=True):
@@ -359,7 +366,7 @@ y = project(y, "MontBlancAI", "Lead engineer & product owner",
             "Industrial AI platform for machine downtime and maintenance. Lead engineer on the platform core, "
             "now across the other services too; own the backlog, priorities and acceptance. Work on "
             "Alpinist, its LLM agent — the agent, its tools and the APIs it calls over an MCP server.",
-            "Django · React · pydantic-ai · Azure OpenAI · pgvector · MCP · Azure · Docker")
+            "Python · Django · Celery · React · TypeScript · Redux · pydantic-ai · Azure OpenAI · MCP · PostgreSQL · pgvector · DuckDB · Azure AKS · Terraform")
 y = project(y, "Bondio", "Senior engineer",
             "eSIM connectivity API for travel businesses, IoT platforms and resellers, across 1000+ networks in 200+ "
             "countries. Backend services and the customer dashboard.",
