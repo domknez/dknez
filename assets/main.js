@@ -41,7 +41,7 @@
   /* ---- portrait placeholder if the image is missing ---- */
   var shot = document.querySelector('.portrait img');
   if (shot) {
-    var markEmpty = function () { shot.parentNode.classList.add('is-empty'); };
+    var markEmpty = function () { shot.closest('.portrait').classList.add('is-empty'); };
     shot.addEventListener('error', markEmpty);
     if (shot.complete && shot.naturalWidth === 0) markEmpty();
   }

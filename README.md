@@ -19,8 +19,8 @@ files/
 tools/
   make-og.py        regenerates og.png (uv run tools/make-og.py)
   make-cv.py        regenerates the CV PDF (uv run tools/make-cv.py)
-  fonts/            Bricolage Grotesque, Space Grotesk, JetBrains Mono as TTF,
-                    used by make-cv.py so the PDF matches the site
+  fonts/            Urbanist and JetBrains Mono as static TTF weights,
+                    used by make-cv.py and make-og.py so they match the site
 ```
 
 ## Run locally
@@ -137,5 +137,6 @@ Later deploys are just `npx wrangler deploy`. Check it with
 
 - **Theme** follows the OS by default; the toggle sets an explicit choice in `localStorage`. The inline script in `<head>` applies it before first paint, so there is no flash.
 - **Email** never appears as one string in the HTML. `main.js` assembles `mailto:` from `data-u` / `data-d` at runtime. Stops regex scrapers, not headless browsers. If the domain is behind Cloudflare, leave Scrape Shield -> *Email Address Obfuscation* on as well.
-- **Fonts** come from Google Fonts. To go fully self-hosted, download Bricolage Grotesque, Space Grotesk and JetBrains Mono into `assets/fonts/` and swap the `<link>` for `@font-face` rules.
-- **Colours** are Catppuccin Macchiato (dark) and Latte (light), defined once at the top of `styles.css`.
+- **Fonts** come from Google Fonts. To go fully self-hosted, download Urbanist and JetBrains Mono into `assets/fonts/` and swap the `<link>` for `@font-face` rules.
+- **Brand** is the coretech Fold mark: one band folded twice into a C. It lives once in `index.html` as an SVG `<symbol id="fold">`; each place that shows it sets `--mf` (front of the band) and `--mb` (back) in CSS.
+- **Colours** are bordeaux tone on tone: bordeaux `#8E1F2F`, oxblood `#2B0811`, wine `#62111F`. Light is the default; dark follows the OS unless the toggle says otherwise. Both sets of tokens sit at the top of `styles.css`.

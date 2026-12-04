@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://knez.dev/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#24273A" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#EFF1F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C070D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#8E1F2F" media="(prefers-color-scheme: light)">
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Domagoj Knez">
@@ -29,11 +29,11 @@
 <meta name="twitter:description" content="13 years across telecom, e-commerce, payments, insurance, SaaS and industrial AI. Python, Django, TypeScript, React.">
 <meta name="twitter:image" content="https://knez.dev/assets/og.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A6DA95'/%3E%3Ctext x='16' y='22' font-family='Helvetica,Arial' font-size='16' font-weight='700' text-anchor='middle' fill='%231E2030'%3EDK%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%238E1F2F'/%3E%3Cg transform='translate(30 30) scale(.7)'%3E%3Cpolygon points='24,24 64,64 64,136 24,176' fill='%2362111F'/%3E%3Cpolygon points='24,24 176,24 160,64 64,64' fill='%232B0811'/%3E%3Cpolygon points='24,176 64,136 160,136 176,176' fill='%232B0811'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
 <script>
   // set theme before first paint so there is no flash
@@ -45,205 +45,200 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="backdrop" aria-hidden="true">
-  <span class="grain"></span>
-  <span class="glow glow--a"></span>
-  <span class="glow glow--b"></span>
-</div>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <symbol id="fold" viewBox="0 0 200 200">
+    <polygon points="24,24 64,64 64,136 24,176" style="fill: var(--mb)"/>
+    <polygon points="24,24 176,24 160,64 64,64" style="fill: var(--mf)"/>
+    <polygon points="24,176 64,136 160,136 176,176" style="fill: var(--mf)"/>
+  </symbol>
+</svg>
 
 <header class="topbar">
-  <nav class="nav" aria-label="Primary">
-    <a class="nav__mark" href="#top">Domagoj Knez</a>
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Domagoj Knez, coretech d.o.o.">
+      <svg class="fold" width="38" height="38" aria-hidden="true"><use href="#fold"/></svg>
+      <span class="brand__name">Domagoj Knez<small>coretech d.o.o.</small></span>
+    </a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h10M3 11h10"/></svg>
     </button>
     <div class="nav__links" id="nav-links">
       <a href="#range">Range</a>
-      <a href="#coretech">CoreTech</a>
+      <a href="#coretech">coretech</a>
       <a href="#building">Building</a>
       <a href="#projects">Projects</a>
       <a href="files/Domagoj_Knez_CV.pdf">Resume</a>
       <button class="nav__theme" type="button" aria-label="Switch between light and dark">
-        <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.4v1.6M8 13v1.6M14.6 8H13M3 8H1.4M12.7 3.3l-1.1 1.1M4.4 11.6l-1.1 1.1M12.7 12.7l-1.1-1.1M4.4 4.4L3.3 3.3"/></svg>
-        <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 016.4 2.5 5.8 5.8 0 108 13.8c2.5 0 4.7-1.7 5.5-4.2z"/></svg>
+        <svg class="i-sun" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.4v1.6M8 13v1.6M14.6 8H13M3 8H1.4M12.7 3.3l-1.1 1.1M4.4 11.6l-1.1 1.1M12.7 12.7l-1.1-1.1M4.4 4.4L3.3 3.3"/></svg>
+        <svg class="i-moon" width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 016.4 2.5 5.8 5.8 0 108 13.8c2.5 0 4.7-1.7 5.5-4.2z"/></svg>
       </button>
-      <a class="btn btn--accent nav__cta" href="#contact">Get in touch</a>
+      <a class="btn nav__cta" href="#contact">Get in touch</a>
     </div>
   </nav>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="hero__text">
-      <p class="status"><span class="status__dot" aria-hidden="true"></span>Booked — still reading everything</p>
-      <h1>The code <em>outlives the contract.</em></h1>
-      <p class="lede">Full-stack engineer in Zagreb. Thirteen years across telecom, e-commerce, payments, insurance, accounting SaaS and industrial AI — and my own consultancy since 2020. Started in C, Erlang and Java; today it is Python and Django, TypeScript and React — often in the same week. Lately a good part of it is LLM agents that have to hold up in production rather than in a demo.</p>
-      <div class="hero__cta">
-        <a class="btn btn--accent" href="#contact">Tell me what&rsquo;s stuck
-          <span class="btn__dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.8 6h8.4M7 2.8L10.2 6 7 9.2"/></svg></span>
-        </a>
-        <a class="btn btn--ghost" href="files/Domagoj_Knez_CV.pdf">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M2.5 13h11"/></svg>
-          Resume (PDF)
-        </a>
-      </div>
-    </div>
-    <figure class="portrait">
-      <img src="assets/portrait.jpg" alt="Domagoj Knez, full-stack software engineer, Zagreb" width="512" height="768" loading="eager" decoding="async" fetchpriority="high">
-      <span class="portrait__ph" aria-hidden="true">[ portrait ]</span>
-    </figure>
-  </section>
-
-  <section id="range" aria-labelledby="range-h">
-    <h2 class="eyebrow" id="range-h"><span>01</span><span>Range</span></h2>
-    <div class="bento">
-      <article class="card card--wide">
-        <p class="statement">The stack kept changing. Mostly because I wanted it to.</p>
-        <p>Eight companies and seven industries. Payment gateways and insurance systems in Java and Spring. A Django microservice fronting core services at FreshBooks. Test automation in C and Erlang at the start. These days it is product and platform work — Python, Django and Nest.js on one side, TypeScript and React on the other, and whichever cloud the team already runs.</p>
-      </article>
-      <article class="card card--list">
-        <div class="pt"><span class="pt__n">01</span><div><h3>Domain-agnostic</h3><p>Telecom, e-commerce, payments, insurance, accounting SaaS, construction ERP, industrial AI. The vocabulary changes; the problem shapes repeat.</p></div></div>
-        <div class="pt"><span class="pt__n">02</span><div><h3>Whole stack, not half</h3><p>Django, FastAPI, Node and Hono behind; React and Next.js in front; Postgres, Docker, Terraform and AWS, Azure or GCP underneath.</p></div></div>
-        <div class="pt"><span class="pt__n">03</span><div><h3>Leading without leaving the code</h3><p>Lead engineer and product owner on MontBlancAI, team lead on Tiketti — still writing code on both.</p></div></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="coretech" aria-labelledby="coretech-h">
-    <h2 class="eyebrow" id="coretech-h"><span>02</span><span>My own shop</span></h2>
-    <article class="card feature">
-      <p class="feature__tags"><span class="pill pill--accent">Owner &amp; consultant</span><span class="pill pill--quiet">Since 2020</span></p>
-      <h3>CoreTech d.o.o.</h3>
-      <p class="feature__body">I take the contract, do the work, and stay accountable for it. Engagements run long: I join as a senior pair of hands, own a slice end to end, and hand back code the next person can read. Four products so far — industrial AI, event ticketing, construction ERP and food ordering.</p>
-    </article>
-  </section>
-
-  <section id="building" aria-labelledby="building-h">
-    <h2 class="eyebrow" id="building-h"><span>03</span><span>Currently building</span></h2>
-    <p class="builds__note">Three siblings, all written in Rust and MIT licensed: one native process each, no browser engine, no idle CPU.</p>
-    <div class="builds">
-      <article class="card build">
-        <p class="feature__tags"><span class="pill pill--accent">Open source</span></p>
-        <h3>dust</h3>
-        <p class="build__body">An ultra-lightweight desktop music player for a streaming service and your own library at once — Deezer and Navidrome today — with AirPlay&nbsp;2 streaming built in. No ads, no telemetry, no account with me.</p>
-        <ul class="tech tech--left"><li class="tk tk-sys">Rust</li><li class="tk tk-inf">AirPlay 2</li><li class="tk tk-dat">macOS &middot; Linux &middot; Windows</li></ul>
-        <p class="feature__link"><a href="https://github.com/domknez/dust">github.com/domknez/dust <span aria-hidden="true">&#8599;</span></a></p>
-      </article>
-      <article class="card build">
-        <p class="feature__tags"><span class="pill pill--accent">Open source</span></p>
-        <h3>haze</h3>
-        <p class="build__body">The same idea pointed at television: a desktop IPTV player. M3U playlists and Xtream Codes logins, an XMLTV guide with catch-up, movies and series, and the same AirPlay&nbsp;2 output.</p>
-        <ul class="tech tech--left"><li class="tk tk-sys">Rust</li><li class="tk tk-jvm">FFmpeg</li><li class="tk tk-inf">AirPlay 2</li></ul>
-        <p class="feature__link"><a href="https://github.com/domknez/haze">github.com/domknez/haze <span aria-hidden="true">&#8599;</span></a></p>
-      </article>
-      <article class="card build">
-        <p class="feature__tags"><span class="pill pill--accent">Open source</span><span class="pill pill--quiet">Early days</span></p>
-        <h3>drift</h3>
-        <p class="build__body">A lighter desktop client for Microsoft Teams: chats, channels and threads in one sidebar. Built for the way most people actually use Teams — messages, a few channels to keep an eye on, and the odd call.</p>
-        <ul class="tech tech--left"><li class="tk tk-sys">Rust</li><li class="tk tk-js">WebSockets</li><li class="tk tk-inf">OAuth &middot; keychain</li></ul>
-        <p class="feature__link"><a href="https://github.com/domknez/drift">github.com/domknez/drift <span aria-hidden="true">&#8599;</span></a></p>
-      </article>
-    </div>
-  </section>
-
-  <section id="projects" aria-labelledby="projects-h">
-    <div class="eyebrow eyebrow--split">
-      <h2 class="eyebrow__l" id="projects-h"><span>04</span><span>Projects</span></h2>
-      <span class="pill pill--quiet"><span class="u-wide">CoreTech projects&nbsp;</span>listed alphabetically</span>
-    </div>
-    <ol class="projects">
-      <li class="project">
-        <span class="project__n">01</span>
-        <div class="project__body">
-          <h3>Bondio <span class="project__meta">CoreTech &middot; senior engineer</span></h3>
-          <p>eSIM connectivity platform — an API that lets travel businesses, IoT platforms and resellers provision eSIMs across 1000+ networks in 200+ countries without running carrier infrastructure of their own. Backend services and the customer-facing dashboard.</p>
-        </div>
-        <ul class="tech"><li class="tk tk-js">Nest.js</li><li class="tk tk-js">React</li><li class="tk tk-inf">AWS</li><li class="tk tk-inf">Terraform</li><li class="tk tk-inf">Docker</li></ul>
-      </li>
-      <li class="project">
-        <span class="project__n">02</span>
-        <div class="project__body">
-          <h3>Fondion <span class="project__meta">CoreTech</span></h3>
-          <p>ERP for the construction industry. Backend work in Python, frontend optimisation in React, and the move off hand-written SQL onto SQLAlchemy.</p>
-        </div>
-        <ul class="tech"><li class="tk tk-py">FastAPI</li><li class="tk tk-py">SQLAlchemy</li><li class="tk tk-js">React</li><li class="tk tk-inf">AWS</li><li class="tk tk-inf">Docker</li></ul>
-      </li>
-      <li class="project">
-        <span class="project__n">03</span>
-        <div class="project__body">
-          <h3>MontBlancAI <span class="project__meta">CoreTech &middot; lead engineer &amp; product owner</span></h3>
-          <p>Industrial AI platform helping machine manufacturers cut downtime and optimise maintenance. Lead engineer on the platform core, with the same role since taken on across the other services, and product owner for the platform — backlog, priorities, acceptance. Work on Alpinist, its LLM agent: the agent itself, the tools it runs and the APIs it calls through a purpose-built MCP server, over documents, tabular data and long-term memory.</p>
-        </div>
-        <ul class="tech"><li class="tk tk-py">Django</li><li class="tk tk-js">React</li><li class="tk tk-py">pydantic-ai</li><li class="tk tk-inf">Azure OpenAI</li><li class="tk tk-dat">pgvector</li><li class="tk tk-sys">MCP</li></ul>
-      </li>
-      <li class="project">
-        <span class="project__n">04</span>
-        <div class="project__body">
-          <h3>Tiketti <span class="project__meta">CoreTech &middot; team lead</span></h3>
-          <p>Team lead on a new event ticketing platform, plus a block builder that lets vendors assemble their own pages. Rebuilt the legacy translation tool into the monorepo, folded it into the Next.js app, and moved asset handling onto S3 and R2.</p>
-        </div>
-        <ul class="tech"><li class="tk tk-js">Next.js</li><li class="tk tk-js">Hono</li><li class="tk tk-inf">Cloudflare</li><li class="tk tk-inf">Terraform</li><li class="tk tk-inf">AWS</li><li class="tk tk-inf">Docker</li></ul>
-      </li>
-      <li class="project">
-        <span class="project__n">05</span>
-        <div class="project__body">
-          <h3>FreshBooks <span class="project__meta">2021 &mdash; 2024 &middot; team lead</span></h3>
-          <p>Django microservice fronting core services, serving REST APIs to two React apps. Stepped up to team lead for two people without stepping out of the code.</p>
-        </div>
-        <ul class="tech"><li class="tk tk-py">Python</li><li class="tk tk-py">Django</li><li class="tk tk-js">React</li><li class="tk tk-inf">GCP</li><li class="tk tk-inf">Docker</li></ul>
-      </li>
-      <li class="project">
-        <span class="project__n">06</span>
-        <div class="project__body">
-          <h3>Adcubum <span class="project__meta">2019 &mdash; 2021</span></h3>
-          <p>Microservice talking to German and Swiss insurance associations for vehicle registration, inside a monolith-to-microservices migration.</p>
-        </div>
-        <ul class="tech"><li class="tk tk-jvm">Java</li><li class="tk tk-jvm">Spring Boot</li><li class="tk tk-inf">Kubernetes</li><li class="tk tk-jvm">gRPC</li><li class="tk tk-inf">Docker</li></ul>
-      </li>
-      <li class="project">
-        <span class="project__n">07</span>
-        <div class="project__body">
-          <h3>Verso Altima <span class="project__meta">2017 &mdash; 2019 &middot; lead</span></h3>
-          <p>Lead developer on the Payment Gateway — a proxy application integrating the new Hybris webshop with a set of payment providers.</p>
-        </div>
-        <ul class="tech"><li class="tk tk-jvm">Java</li><li class="tk tk-jvm">Spring</li><li class="tk tk-jvm">Hybris</li><li class="tk tk-dat">Apache Solr</li><li class="tk tk-inf">Ansible</li></ul>
-      </li>
-    </ol>
-    <p class="earlier">Earlier — the Abrakadabra e-commerce platform at mStart (2016&ndash;2017), and test automation in C and Erlang at Ericsson Nikola Tesla (2013&ndash;2016). Full history in the CV.</p>
-    <div class="stack">
-      <article class="card"><h3 class="eyebrow eyebrow--acc">Get it built</h3><p>Python and Django, FastAPI, Node and Hono, TypeScript, React, Next.js — product surfaces and the services under them.</p></article>
-      <article class="card"><h3 class="eyebrow eyebrow--acc">Keep it standing</h3><p>AWS, Azure and GCP, Docker, Kubernetes, Terraform, Postgres and MySQL, and CI that people actually trust.</p></article>
-      <article class="card"><h3 class="eyebrow eyebrow--acc">Make it make sense</h3><p>Design docs, migration plans, ORM and monolith-to-microservice moves, and the conversation where a roadmap gets shorter.</p></article>
-    </div>
-  </section>
-
-  <section id="contact" aria-labelledby="contact-h">
-    <div class="contact">
-      <div class="contact__glow" aria-hidden="true"></div>
-      <div class="contact__grid">
-        <div>
-          <p class="eyebrow eyebrow--acc">05 — Contact</p>
-          <h2 id="contact-h">Tell me what&rsquo;s stuck.</h2>
-          <p class="lede">I read and answer every message — fit or not. If it is a fit you will hear that fast; if it is not, I will say so and try to point you somewhere better. Remote or Zagreb, comfortable across EU and US East Coast hours.</p>
-          <a class="btn btn--accent btn--mail js-mail" href="#" data-u="domagoj" data-d="knez.dev" data-s="Project enquiry">
-            <span class="mail__addr"><span>domagoj</span><span>&#64;</span><span>knez</span><span>.dev</span></span>
-            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="status"><span class="status__dot" aria-hidden="true"></span>Booked — still reading everything</p>
+        <h1>The code outlives the contract.</h1>
+        <p class="lede">Full-stack engineer in Zagreb. Thirteen years across telecom, e-commerce, payments, insurance, accounting SaaS and industrial AI — and my own consultancy since 2020. Started in C, Erlang and Java; today it is Python and Django, TypeScript and React — often in the same week. Lately a good part of it is LLM agents that have to hold up in production rather than in a demo.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="#contact">Tell me what&rsquo;s stuck
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
           </a>
-          <p class="fineprint">Every message gets a reply, usually within two working days.</p>
+          <a class="btn btn--ghost" href="files/Domagoj_Knez_CV.pdf">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M2.5 13h11"/></svg>
+            Resume (PDF)
+          </a>
         </div>
-        <ul class="links">
-          <li><a href="https://github.com/domknez">GitHub <span aria-hidden="true">&#8599;</span></a></li>
-          <li><a href="https://www.linkedin.com/in/dknez"><span>LinkedIn <em class="links__note">not active</em></span> <span aria-hidden="true">&#8599;</span></a></li>
-          <li><a href="files/Domagoj_Knez_CV.pdf">Resume (PDF) <span aria-hidden="true">&#8595;</span></a></li>
-        </ul>
       </div>
+      <figure class="portrait">
+        <div class="portrait__frame">
+          <img src="assets/portrait.jpg" alt="Domagoj Knez, full-stack software engineer, Zagreb" width="512" height="768" loading="eager" decoding="async" fetchpriority="high">
+          <span class="portrait__ph" aria-hidden="true">[ portrait ]</span>
+        </div>
+        <span class="portrait__badge" aria-hidden="true"><svg class="fold" width="76" height="76"><use href="#fold"/></svg></span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="range" aria-labelledby="range-h">
+    <div class="wrap">
+      <p class="eyebrow"><span>01</span><span>Range</span></p>
+      <h2 class="headline" id="range-h">The stack kept changing.<br>Mostly because I wanted it to.</h2>
+      <p class="range__body">Eight companies and seven industries. Payment gateways and insurance systems in Java and Spring. A Django microservice fronting core services at FreshBooks. Test automation in C and Erlang at the start. These days it is product and platform work — Python, Django and Nest.js on one side, TypeScript and React on the other, and whichever cloud the team already runs.</p>
+      <div class="points">
+        <div class="pt"><span class="pt__n">01</span><h3>Domain-agnostic</h3><p>Telecom, e-commerce, payments, insurance, accounting SaaS, construction ERP, industrial AI. The vocabulary changes; the problem shapes repeat.</p></div>
+        <div class="pt"><span class="pt__n">02</span><h3>Whole stack, not half</h3><p>Django, FastAPI, Node and Hono behind; React and Next.js in front; Postgres, Docker, Terraform and AWS, Azure or GCP underneath.</p></div>
+        <div class="pt"><span class="pt__n">03</span><h3>Leading without leaving the code</h3><p>Lead engineer and product owner on MontBlancAI, team lead on Tiketti — still writing code on both.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="coretech" aria-labelledby="coretech-h">
+    <div class="wrap shop__grid">
+      <div class="shop__tile" aria-hidden="true"><svg class="fold" width="70%" height="70%"><use href="#fold"/></svg></div>
+      <div>
+        <p class="eyebrow"><span>02</span><span>My own shop</span></p>
+        <h3 id="coretech-h">coretech</h3>
+        <p class="shop__tags"><span class="pill">Owner &amp; consultant</span><span class="pill">Since 2020</span></p>
+        <p class="shop__body">I take the contract, do the work, and stay accountable for it. Engagements run long: I join as a senior pair of hands, own a slice end to end, and hand back code the next person can read. Four products so far — industrial AI, event ticketing, construction ERP and food ordering.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--alt" id="building" aria-labelledby="building-h">
+    <div class="wrap">
+      <p class="eyebrow"><span>03</span><span>Currently building</span></p>
+      <h2 class="headline" id="building-h">Small desktop apps I build in my own time.</h2>
+      <p class="sub">Open source and MIT licensed, written in Rust. Fast to start, light on memory.</p>
+      <div class="builds">
+        <article class="build">
+          <div class="build__head"><h3>dust</h3><span class="pill pill--accent">Open source</span></div>
+          <p class="build__body">An ultra-lightweight desktop music player for a streaming service and your own library at once — Deezer and Navidrome today — with AirPlay&nbsp;2 streaming built in. No ads, no telemetry, no account with me.</p>
+          <ul class="tech"><li class="tk">Rust</li><li class="tk">AirPlay 2</li><li class="tk">macOS &middot; Linux &middot; Windows</li></ul>
+          <p class="build__link"><a href="https://github.com/domknez/dust">github.com/domknez/dust <span aria-hidden="true">&#8599;</span></a></p>
+        </article>
+        <article class="build">
+          <div class="build__head"><h3>haze</h3><span class="pill pill--accent">Open source</span></div>
+          <p class="build__body">The same idea pointed at television: a desktop IPTV player. M3U playlists and Xtream Codes logins, an XMLTV guide with catch-up, movies and series, and the same AirPlay&nbsp;2 output.</p>
+          <ul class="tech"><li class="tk">Rust</li><li class="tk">FFmpeg</li><li class="tk">AirPlay 2</li></ul>
+          <p class="build__link"><a href="https://github.com/domknez/haze">github.com/domknez/haze <span aria-hidden="true">&#8599;</span></a></p>
+        </article>
+        <article class="build">
+          <div class="build__head"><h3>drift</h3><span class="pill pill--accent">Early days</span></div>
+          <p class="build__body">A lighter desktop client for Microsoft Teams: chats, channels and threads in one sidebar. Built for the way most people actually use Teams — messages, a few channels to keep an eye on, and the odd call.</p>
+          <ul class="tech"><li class="tk">Rust</li><li class="tk">WebSockets</li><li class="tk">OAuth &middot; keychain</li></ul>
+          <p class="build__link"><a href="https://github.com/domknez/drift">github.com/domknez/drift <span aria-hidden="true">&#8599;</span></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="eyebrow eyebrow--split">
+        <p class="eyebrow__l"><span>04</span><span>Projects</span></p>
+        <span class="pill pill--quiet"><span class="u-wide">coretech projects&nbsp;</span>listed alphabetically</span>
+      </div>
+      <h2 class="headline" id="projects-h">Recent work, through coretech and before it.</h2>
+      <ol class="projects">
+        <li class="project">
+          <div><h3>Bondio</h3><span class="project__meta">coretech &middot; senior engineer</span></div>
+          <div class="project__body"><p>eSIM connectivity platform — an API that lets travel businesses, IoT platforms and resellers provision eSIMs across 1000+ networks in 200+ countries without running carrier infrastructure of their own. Backend services and the customer-facing dashboard.</p></div>
+          <ul class="tech"><li class="tk">Nest.js</li><li class="tk">React</li><li class="tk">AWS</li><li class="tk">Terraform</li><li class="tk">Docker</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>Fondion</h3><span class="project__meta">coretech</span></div>
+          <div class="project__body"><p>ERP for the construction industry. Backend work in Python, frontend optimisation in React, and the move off hand-written SQL onto SQLAlchemy.</p></div>
+          <ul class="tech"><li class="tk">FastAPI</li><li class="tk">SQLAlchemy</li><li class="tk">React</li><li class="tk">AWS</li><li class="tk">Docker</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>MontBlancAI</h3><span class="project__meta">coretech &middot; lead engineer &amp; product owner</span></div>
+          <div class="project__body"><p>Industrial AI platform helping machine manufacturers cut downtime and optimise maintenance. Lead engineer on the platform core, with the same role since taken on across the other services, and product owner for the platform — backlog, priorities, acceptance. Work on Alpinist, its LLM agent: the agent itself, the tools it runs and the APIs it calls through a purpose-built MCP server, over documents, tabular data and long-term memory.</p></div>
+          <ul class="tech"><li class="tk">Django</li><li class="tk">React</li><li class="tk">pydantic-ai</li><li class="tk">Azure OpenAI</li><li class="tk">pgvector</li><li class="tk">MCP</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>Tiketti</h3><span class="project__meta">coretech &middot; team lead</span></div>
+          <div class="project__body"><p>Team lead on a new event ticketing platform, plus a block builder that lets vendors assemble their own pages. Rebuilt the legacy translation tool into the monorepo, folded it into the Next.js app, and moved asset handling onto S3 and R2.</p></div>
+          <ul class="tech"><li class="tk">Next.js</li><li class="tk">Hono</li><li class="tk">Cloudflare</li><li class="tk">Terraform</li><li class="tk">AWS</li><li class="tk">Docker</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>FreshBooks</h3><span class="project__meta">2021 &mdash; 2024 &middot; team lead</span></div>
+          <div class="project__body"><p>Django microservice fronting core services, serving REST APIs to two React apps. Stepped up to team lead for two people without stepping out of the code.</p></div>
+          <ul class="tech"><li class="tk">Python</li><li class="tk">Django</li><li class="tk">React</li><li class="tk">GCP</li><li class="tk">Docker</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>Adcubum</h3><span class="project__meta">2019 &mdash; 2021</span></div>
+          <div class="project__body"><p>Microservice talking to German and Swiss insurance associations for vehicle registration, inside a monolith-to-microservices migration.</p></div>
+          <ul class="tech"><li class="tk">Java</li><li class="tk">Spring Boot</li><li class="tk">Kubernetes</li><li class="tk">gRPC</li><li class="tk">Docker</li></ul>
+        </li>
+        <li class="project">
+          <div><h3>Verso Altima</h3><span class="project__meta">2017 &mdash; 2019 &middot; lead</span></div>
+          <div class="project__body"><p>Lead developer on the Payment Gateway — a proxy application integrating the new Hybris webshop with a set of payment providers.</p></div>
+          <ul class="tech"><li class="tk">Java</li><li class="tk">Spring</li><li class="tk">Hybris</li><li class="tk">Apache Solr</li><li class="tk">Ansible</li></ul>
+        </li>
+      </ol>
+      <p class="earlier">Earlier — the Abrakadabra e-commerce platform at mStart (2016&ndash;2017), and test automation in C and Erlang at Ericsson Nikola Tesla (2013&ndash;2016). Full history in the CV.</p>
+      <div class="stack">
+        <article><h3>Get it built</h3><p>Python and Django, FastAPI, Node and Hono, TypeScript, React, Next.js — product surfaces and the services under them.</p></article>
+        <article><h3>Keep it standing</h3><p>AWS, Azure and GCP, Docker, Kubernetes, Terraform, Postgres and MySQL, and CI that people actually trust.</p></article>
+        <article><h3>Make it make sense</h3><p>Design docs, migration plans, ORM and monolith-to-microservice moves, and the conversation where a roadmap gets shorter.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact__grid">
+      <div>
+        <p class="eyebrow"><span>05</span><span>Contact</span></p>
+        <h2 id="contact-h">Tell me what&rsquo;s stuck.</h2>
+        <p class="lede">I read and answer every message — fit or not. If it is a fit you will hear that fast; if it is not, I will say so and try to point you somewhere better. Remote or Zagreb, comfortable across EU and US East Coast hours.</p>
+        <a class="btn btn--accent btn--mail js-mail" href="#" data-u="domagoj" data-d="knez.dev" data-s="Project enquiry">
+          <span class="mail__addr"><span>domagoj</span><span>&#64;</span><span>knez</span><span>.dev</span></span>
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>
+        </a>
+        <p class="fineprint">Every message gets a reply, usually within two working days.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://github.com/domknez">GitHub <span aria-hidden="true">&#8599;</span></a></li>
+        <li><a href="https://www.linkedin.com/in/dknez"><span>LinkedIn <em class="links__note">not active</em></span> <span aria-hidden="true">&#8599;</span></a></li>
+        <li><a href="files/Domagoj_Knez_CV.pdf">Resume (PDF) <span aria-hidden="true">&#8595;</span></a></li>
+      </ul>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <span class="foot__who">&copy; <span class="js-year">2026</span> Domagoj Knez<span class="visits" hidden> &middot; <span class="js-visits"></span></span></span>
-  <span>No cookies &middot; no tracking</span>
+  <div class="wrap foot__in">
+    <span class="foot__left">
+      <svg class="fold" width="24" height="24" aria-hidden="true"><use href="#fold"/></svg>
+      <span class="foot__who">&copy; <span class="js-year">2026</span> Domagoj Knez<span class="visits" hidden> &middot; <span class="js-visits"></span></span></span>
+    </span>
+    <span>No cookies &middot; no tracking</span>
+  </div>
 </footer>
 
 <script type="application/ld+json">

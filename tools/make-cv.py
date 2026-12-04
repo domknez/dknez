@@ -3,7 +3,8 @@
 # requires-python = ">=3.11"
 # dependencies = ["reportlab==5.1.0"]
 # ///
-"""Generate files/Domagoj_Knez_CV.pdf in the same visual language as knez.dev.
+"""Generate files/Domagoj_Knez_CV.pdf in the same visual language as knez.dev
+(coretech Fold, bordeaux tone on tone, Urbanist).
 
     uv run tools/make-cv.py
 
@@ -25,21 +26,43 @@ OUT = ROOT / "files" / "Domagoj_Knez_CV.pdf"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 for name, file in [
-    ("Disp", "BricolageGrotesque-700.ttf"), ("DispSemi", "BricolageGrotesque-600.ttf"),
-    ("Sans", "SpaceGrotesk-400.ttf"), ("SansMed", "SpaceGrotesk-500.ttf"),
-    ("SansBold", "SpaceGrotesk-700.ttf"),
+    ("Disp", "Urbanist-800.ttf"), ("DispSemi", "Urbanist-700.ttf"),
+    ("Sans", "Urbanist-400.ttf"), ("SansMed", "Urbanist-500.ttf"),
+    ("SansBold", "Urbanist-700.ttf"),
     ("Mono", "JetBrainsMono-400.ttf"), ("MonoMed", "JetBrainsMono-500.ttf"),
 ]:
     pdfmetrics.registerFont(TTFont(name, str(HERE / "fonts" / file)))
 
-# Catppuccin Latte — the site's light theme, and it prints cleanly
-INK   = HexColor("#3C3F55")
-INK2  = HexColor("#5C6070")
-INK3  = HexColor("#8C90A0")
-ACC   = HexColor("#3D7D22")
-LINE  = HexColor("#DCE0E8")
-BAND  = HexColor("#EFF1F5")
+# coretech Fold, bordeaux tone on tone: the site's light theme.
+# Main column is ink on white; the sidebar is the bordeaux field.
+INK   = HexColor("#1A0B10")
+INK2  = HexColor("#4F4145")
+INK3  = HexColor("#8A7A7E")
+ACC   = HexColor("#8E1F2F")
+LINE  = HexColor("#EADADC")
+BAND  = HexColor("#8E1F2F")
 WHITE = HexColor("#FFFFFF")
+S_INK  = HexColor("#FFFFFF")   # sidebar text on bordeaux
+S_INK2 = HexColor("#FBE7EA")
+S_INK3 = HexColor("#E8BCC4")
+OXBLOOD, WINE = HexColor("#2B0811"), HexColor("#62111F")
+
+
+def fold(x, y, size):
+    """The Fold mark, tone on tone, with its lower-left corner at (x, y)."""
+    k = size / 200.0
+    def poly(pts, colour):
+        c.setFillColor(colour)
+        p = c.beginPath()
+        (x0, y0), rest = pts[0], pts[1:]
+        p.moveTo(x + x0 * k, y + (200 - y0) * k)
+        for px, py in rest:
+            p.lineTo(x + px * k, y + (200 - py) * k)
+        p.close()
+        c.drawPath(p, stroke=0, fill=1)
+    poly([(24, 24), (64, 64), (64, 136), (24, 176)], WINE)
+    poly([(24, 24), (176, 24), (160, 64), (64, 64)], OXBLOOD)
+    poly([(24, 176), (64, 136), (160, 136), (176, 176)], OXBLOOD)
 
 W, H = A4
 SIDE_W = 188.0
@@ -121,29 +144,29 @@ if photo.exists():
     dw, dh = iw * s, ih * s
     c.drawImage(img, sx - (dw - ps) / 2, y - ps - (dh - ps) * 0.82, dw, dh, mask=None)
     c.restoreState()
-    y -= ps + 20
+    y -= ps + 32
 
 c.setFont("Disp", 23)
-c.setFillColor(INK)
+c.setFillColor(S_INK)
 c.drawString(sx, y, "Domagoj")
 y -= 24
 c.drawString(sx, y, "Knez")
 y -= 17
 c.setFont("SansMed", 9)
-c.setFillColor(ACC)
+c.setFillColor(S_INK3)
 c.drawString(sx, y, "Full-Stack Software Engineer")
 y -= 26
 
-y = label(sx, y, "Contact")
+y = label(sx, y, "Contact", colour=S_INK3)
 c.setFont("Mono", 7.1)
 for line in ["domagoj@knez.dev", "+385 98 191 7958", "Zagreb, Croatia",
              "knez.dev", "linkedin.com/in/dknez", "github.com/domknez"]:
-    c.setFillColor(INK2)
+    c.setFillColor(S_INK2)
     c.drawString(sx, y, line)
     y -= 11.4
 y -= 12
 
-y = label(sx, y, "Skills")
+y = label(sx, y, "Skills", colour=S_INK3)
 SKILLS = [
     ("Backend", "Python, Django, DRF, FastAPI, SQLAlchemy, Node.js, Nest.js, Hono, Java, Spring Boot"),
     ("AI", "LLM agents, pydantic-ai, Azure OpenAI, MCP servers, RAG, pgvector, evals"),
@@ -154,49 +177,58 @@ SKILLS = [
 ]
 for head, items in SKILLS:
     c.setFont("SansBold", 7.6)
-    c.setFillColor(INK)
+    c.setFillColor(S_INK)
     c.drawString(sx, y, head)
     y -= 10.2
-    y = para(sx, y, items, "Sans", 7.4, INK2, sw, 9.6, 8)
+    y = para(sx, y, items, "Sans", 7.4, S_INK2, sw, 9.6, 8)
 y -= 4
 
-y = label(sx, y, "Education")
+y = label(sx, y, "Education", colour=S_INK3)
 for deg, place, when in [
     ("MSc, Information and Communication Technology", "FER, University of Zagreb", "2012"),
     ("BSc, Computing", "FER, University of Zagreb", "2010"),
 ]:
-    y = para(sx, y, deg, "SansBold", 7.6, INK, sw, 9.6)
-    y = para(sx, y, place + " · " + when, "Sans", 7.2, INK3, sw, 9.4, 8)
+    y = para(sx, y, deg, "SansBold", 7.6, S_INK, sw, 9.6)
+    y = para(sx, y, place + " · " + when, "Sans", 7.2, S_INK3, sw, 9.4, 8)
 y -= 4
 
-y = label(sx, y, "Certifications")
+y = label(sx, y, "Certifications", colour=S_INK3)
 for cert in [
     "SAP Certified Development Professional — SAP Hybris Commerce 6.2 Developer, 2018",
     "SAP Certified Product Support Specialist — SAP Hybris Commerce 6.0, 2018",
 ]:
-    y = para(sx, y, cert, "Sans", 7.2, INK2, sw, 9.4, 8)
+    y = para(sx, y, cert, "Sans", 7.2, S_INK2, sw, 9.4, 8)
 y -= 4
 
-y = label(sx, y, "Languages")
+y = label(sx, y, "Languages", colour=S_INK3)
 for lang, level in [("Croatian", "Native"), ("English", "Full professional"), ("German", "Limited working")]:
     c.setFont("SansBold", 7.4)
-    c.setFillColor(INK)
+    c.setFillColor(S_INK)
     c.drawString(sx, y, lang)
     c.setFont("Sans", 7.2)
-    c.setFillColor(INK3)
+    c.setFillColor(S_INK3)
     c.drawRightString(sx + sw, y, level)
     y -= 11
 
+
+
+fold(sx - 3, BOTTOM - 6, 26)
+c.setFont("SansBold", 8.6)
+c.setFillColor(S_INK)
+c.drawString(sx + 26, BOTTOM + 5, "coretech")
+c.setFont("Sans", 6.8)
+c.setFillColor(S_INK3)
+c.drawString(sx + 26, BOTTOM - 4, "coretech.hr \u00b7 Zagreb")
 
 # ───────────────────────── page flow ─────────────────────────
 def sidebar_continued():
     band()
     c.setFont("Disp", 15)
-    c.setFillColor(INK)
+    c.setFillColor(S_INK)
     c.drawString(M, TOP - 4, "Domagoj")
     c.drawString(M, TOP - 20, "Knez")
     c.setFont("Mono", 6.9)
-    c.setFillColor(INK3)
+    c.setFillColor(S_INK3)
     c.drawString(M, TOP - 40, "domagoj@knez.dev")
     c.drawString(M, TOP - 51, "knez.dev")
 
