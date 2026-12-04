@@ -4,6 +4,7 @@ One-page personal site. Static: no build step, no framework, no dependencies.
 
 ```
 index.html          the page
+privacy.html        privacy notice and company details
 404.html
 robots.txt          allows search engines and AI crawlers
 sitemap.xml
@@ -137,6 +138,7 @@ Later deploys are just `npx wrangler deploy`. Check it with
 
 - **Theme** follows the OS by default; the toggle sets an explicit choice in `localStorage`. The inline script in `<head>` applies it before first paint, so there is no flash.
 - **Email** never appears as one string in the HTML. `main.js` assembles `mailto:` from `data-u` / `data-d` at runtime. Stops regex scrapers, not headless browsers. If the domain is behind Cloudflare, leave Scrape Shield -> *Email Address Obfuscation* on as well.
-- **Fonts** come from Google Fonts. To go fully self-hosted, download Urbanist and JetBrains Mono into `assets/fonts/` and swap the `<link>` for `@font-face` rules.
+- **Fonts** are self-hosted in `assets/fonts/` (Urbanist and JetBrains Mono, latin and latin-ext woff2 from Google Fonts), so no visitor IP goes to a font CDN. The `@font-face` rules sit at the top of `styles.css`.
+- **Privacy** — `privacy.html` is the GDPR notice and the company details CoreTech has to publish. Update it whenever a new service touches visitor data.
 - **Brand** is the coretech Fold mark: one band folded twice into a C. It lives once in `index.html` as an SVG `<symbol id="fold">`; each place that shows it sets `--mf` (front of the band) and `--mb` (back) in CSS.
 - **Colours** are bordeaux tone on tone: bordeaux `#8E1F2F`, oxblood `#2B0811`, wine `#62111F`. Light is the default; dark follows the OS unless the toggle says otherwise. Both sets of tokens sit at the top of `styles.css`.
