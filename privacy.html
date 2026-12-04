@@ -61,7 +61,7 @@
       <p>The page sends one request to a small counter running on Cloudflare (Cloudflare, Inc., USA), so the footer can show how many people have visited. To count each visitor once a day, the counter makes a one-way hash of a secret, the date, your IP address and your browser name. Neither your IP address nor your browser name is stored. Because the date is part of the hash, it means nothing after midnight, and it is deleted after two days. Crawlers are ignored. If your browser sends Do Not Track or Global Privacy Control, you are not counted at all.</p>
 
       <h3>Web analytics</h3>
-      <p>Cloudflare Web Analytics measures which pages are viewed, from which referring site, country and type of device, and how fast the page loads. It sets no cookies, stores nothing on your device and does not follow you across sites. Your IP address is used only to work out the country and is not stored.</p>
+      <p>Cloudflare Web Analytics measures which pages are viewed, from which referring site, country and type of device, and how fast the page loads. It sets no cookies, stores nothing on your device and does not follow you across sites. Your IP address is used only to work out the country and is not stored. If your browser sends Do Not Track or Global Privacy Control, the analytics script is not loaded at all.</p>
 
       <h3>Theme preference</h3>
       <p>If you switch between light and dark, the choice is saved in your browser&rsquo;s local storage so the next page opens the same way. It never leaves your device, and you can remove it by clearing site data.</p>
@@ -70,13 +70,13 @@
       <p>Fonts are served from this site. No request goes to a font service.</p>
 
       <h2>When you email</h2>
-      <p>If you write to me, I use your address and your message to reply and, if we work together, to prepare and carry out that work. Messages are kept for as long as the conversation or the engagement needs them, and afterwards only as long as accounting or other legal obligations require.</p>
+      <p>Email for knez.dev is hosted by Apple iCloud Mail (Apple Distribution International Ltd., Ireland, for users in the EU). If you write to me, I use your address and your message to reply and, if we work together, to prepare and carry out that work. Messages are kept for as long as the conversation or the engagement needs them, and afterwards only as long as accounting or other legal obligations require.</p>
 
       <h2>Legal basis</h2>
       <p>Hosting, counting visits and measuring the site rely on a legitimate interest in running a secure, working website and knowing roughly how it is used (Article 6(1)(f) GDPR). Replying to email relies on the same interest, or on steps you ask for before a contract (Article 6(1)(b)).</p>
 
       <h2>Transfers outside the EU</h2>
-      <p>GitHub and Cloudflare are based in the United States. Both take part in the EU&ndash;US Data Privacy Framework, and Cloudflare additionally works under its data processing addendum with standard contractual clauses.</p>
+      <p>GitHub, Cloudflare and Apple&rsquo;s parent company are based in the United States. All three take part in the EU&ndash;US Data Privacy Framework, and Cloudflare additionally works under its data processing addendum with standard contractual clauses.</p>
 
       <h2>Your rights</h2>
       <p>You can ask for access to your data, its correction or deletion, restriction of its use, or a copy in a portable format, and you can object to processing based on legitimate interest. Write to the address above. You can also complain to the Croatian data protection authority, Agencija za zaštitu osobnih podataka (<a href="https://azop.hr">azop.hr</a>), or to the authority where you live.</p>
@@ -113,7 +113,17 @@
   </div>
 </footer>
 <script src="assets/main.js" defer></script>
-<!-- Cloudflare Web Analytics: cookieless, see privacy.html -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a1c23ada83bd4ac69b715251072a27d0"}'></script>
+<!-- Cloudflare Web Analytics: cookieless, see privacy.html. Not loaded at all
+     when the browser sends Do Not Track or Global Privacy Control. -->
+<script>
+  (function () {
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token": "a1c23ada83bd4ac69b715251072a27d0"}');
+    document.body.appendChild(s);
+  })();
+</script>
 </body>
 </html>
