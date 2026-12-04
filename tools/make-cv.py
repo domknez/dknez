@@ -366,7 +366,7 @@ y = project(y, "MontBlancAI", "Lead engineer & product owner",
             "Industrial AI platform for machine downtime and maintenance. Lead engineer on the platform core, "
             "now across the other services too; own the backlog, priorities and acceptance. Work on "
             "Alpinist, its LLM agent — the agent, its tools and the APIs it calls over an MCP server.",
-            "Python · Django · Celery · React · TypeScript · Redux · pydantic-ai · Azure OpenAI · MCP · PostgreSQL · pgvector · DuckDB · Azure AKS · Terraform")
+            "Python · Django · Celery · React · TypeScript · pydantic-ai · MCP · PostgreSQL · pgvector · Azure AKS · Terraform · Docker")
 y = project(y, "Bondio", "Senior engineer",
             "eSIM connectivity API for travel businesses, IoT platforms and resellers, across 1000+ networks in 200+ "
             "countries. Backend services and the customer dashboard.",
