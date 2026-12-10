@@ -118,6 +118,11 @@ A Cloudflare Worker at `count.knez.dev` with a D1 database. The page POSTs
 `sha256(secret | date | ip | user-agent)` — no cookie, unlinkable across days,
 rows purged after 48 h — and ignores crawlers via Cloudflare's verified-bot
 flag plus a user-agent pattern. `GET /count` returns `{ total, today }`.
+Each counted visitor also adds one to daily totals in the `stats` table:
+country (`request.cf.country`), referring host (the page sends
+`document.referrer`'s host name as the POST body) and device type. Read them
+with `npx wrangler d1 execute knez-counter --remote --command "SELECT dim, val,
+SUM(n) n FROM stats GROUP BY dim, val ORDER BY dim, n DESC"`.
 Browsers with Do Not Track or Global Privacy Control are shown the number but
 not counted.
 
@@ -126,7 +131,7 @@ First deploy, from `worker/`:
 ```sh
 npx wrangler login                       # opens a browser, once
 npx wrangler d1 create knez-counter      # paste the database_id it prints into wrangler.toml
-npx wrangler d1 migrations apply knez-counter --remote
+npx wrangler d1 migrations apply knez-counter --remote   # also after adding a migration
 openssl rand -hex 32 | npx wrangler secret put SALT
 npx wrangler deploy                      # also creates the count.knez.dev DNS record
 ```

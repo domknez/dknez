@@ -69,15 +69,19 @@
   /* ---- visitor counter ----
      One request to a small Worker on count.knez.dev. No cookie, nothing
      stored in the browser. The Worker counts each visitor once per day and
-     ignores crawlers. Browsers sending Do Not Track / Global Privacy Control
+     ignores crawlers, and keeps daily totals of country, referring site and
+     device type. Browsers sending Do Not Track / Global Privacy Control
      only read the number and are not counted. Headless browsers are skipped. */
   var visits = document.querySelector('.js-visits');
   if (visits && !navigator.webdriver) {
     var optedOut = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
     var base = 'https://count.knez.dev';
+    // only the referring site's host name goes along, never its path
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
     var req = optedOut
       ? fetch(base + '/count', { mode: 'cors' })
-      : fetch(base + '/hit', { method: 'POST', mode: 'cors', keepalive: true });
+      : fetch(base + '/hit', { method: 'POST', mode: 'cors', keepalive: true, body: ref });
     req.then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || typeof d.total !== 'number' || d.total < 1) return;
