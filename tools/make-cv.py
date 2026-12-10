@@ -264,10 +264,9 @@ def block_height(lines_specs):
 y = TOP
 y = label(CX, y, "Profile", CW)
 y = para(CX, y,
-         "Full-stack engineer, thirteen years across telecom, e-commerce, payments, insurance, SaaS, eSIM and "
-         "industrial AI. Own consultancy since 2020: Python and Django on one side, TypeScript and React on "
-         "the other, AWS, Azure or GCP underneath. Now lead engineer on the core of an industrial AI "
-         "platform, and product owner for it.",
+         "Full-stack engineer, thirteen years across telecom, payments, insurance, SaaS and industrial AI. "
+         "Python and Django on one side, TypeScript and React on the other. Now lead engineer and product "
+         "owner on an industrial AI platform.",
          "Sans", 8.1, INK2, CW, 10.8, 10)
 
 
@@ -345,9 +344,13 @@ def oss(y, name, desc, tech):
         y -= 9.9
     return para(CX + 11, y, tech, "Mono", 6.6, INK3, CW - 11, 8.4, 6)
 
-y = label(CX, y, "Open source", CW)
+y = label(CX, y, "Own work", CW)
+y = oss(y, "Papinian",
+        "co-owner, product and engineering. AI legal counsel for Croatian and EU law, answering with citations "
+        "to legislation and case law. Ingestion and data jobs, the consolidation engine and its review queue.",
+        "Python \u00b7 FastAPI \u00b7 PostgreSQL \u00b7 LangGraph \u00b7 Kubernetes \u00b7 papinian.ai")
 y = oss(y, "dust",
-        "music player for Deezer and a Navidrome library, with AirPlay 2 built in.",
+        "music player for Deezer and a Navidrome library.",
         "Rust \u00b7 AirPlay 2 \u00b7 github.com/domknez/dust")
 y = oss(y, "haze",
         "IPTV player: M3U, Xtream Codes, an XMLTV guide with catch-up, VOD.",
@@ -363,10 +366,9 @@ y = company(y, "CoreTech d.o.o.", "Owner & Consultant", "2020 — present",
 y -= 2
 
 y = project(y, "MontBlancAI", "Lead engineer & product owner",
-            "Industrial AI platform for machine downtime and maintenance. Lead engineer on the platform core, "
-            "now across the other services too; own the backlog, priorities and acceptance. Work on "
-            "Alpinist, its LLM agent — the agent, its tools and the APIs it calls over an MCP server.",
-            "Python · Django · Celery · React · TypeScript · pydantic-ai · MCP · PostgreSQL · pgvector · Azure AKS · Terraform · Docker")
+            "Industrial AI platform for machine downtime and maintenance. Lead on the platform core, now "
+            "across the other services too. Work on Alpinist, its LLM agent, and its MCP server.",
+            "Python · Django · Celery · React · pydantic-ai · MCP · pgvector · Azure · Docker")
 y = project(y, "Bondio", "Senior engineer",
             "eSIM connectivity API for travel businesses, IoT platforms and resellers, across 1000+ networks in 200+ "
             "countries. Backend services and the customer dashboard.",

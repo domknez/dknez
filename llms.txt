@@ -15,6 +15,18 @@ Data: PostgreSQL, MySQL, OracleDB, Redis
 Cloud and infrastructure: AWS, Microsoft Azure, Google Cloud Platform, Cloudflare, Docker, Kubernetes, Terraform, Ansible
 Other: REST, gRPC, SOAP, microservice architecture, SAP Hybris Commerce, Apache Solr, Camunda BPM
 
+## Own product
+
+- **Papinian** (co-owner, product and engineering): an AI legal counsel for Croatian, EU,
+  Austrian and Serbian law. It answers legal questions with citations back to the legislation
+  and the case law behind them, tracks when each provision entered and left force, and builds
+  consolidated texts rather than assuming today's wording. Amendments the system is not
+  confident about go to a lawyer's review queue before they ship. Domagoj's part is the
+  ingestion and data-job layer — scheduled scans and one-off imports as Kubernetes CronJobs
+  and Jobs, each one a dry run, then human review, then the live run with an undo file and an
+  audit log — the law-consolidation engine, and the CI and test setup. Python, FastAPI,
+  PostgreSQL, a vector index, LangGraph, React, Kubernetes on AWS. https://papinian.ai
+
 ## Current personal projects
 
 Three siblings, all mine, all written in Rust and MIT licensed: one native process each,

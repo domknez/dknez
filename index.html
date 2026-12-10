@@ -61,6 +61,7 @@
     </button>
     <div class="nav__links" id="nav-links">
       <a href="#range">Background</a>
+      <a href="#papinian">Papinian</a>
       <a href="#building">Side projects</a>
       <a href="#projects">Projects</a>
       <a href="files/Domagoj_Knez_CV.pdf">Resume</a>
@@ -113,9 +114,19 @@
     </div>
   </section>
 
-  <section class="band band--alt" id="building" aria-labelledby="building-h">
+  <section class="band band--alt" id="papinian" aria-labelledby="papinian-h">
     <div class="wrap">
-      <p class="eyebrow"><span>02</span><span>Side projects</span></p>
+      <p class="eyebrow"><span>02</span><span>Own product</span></p>
+      <h2 class="headline" id="papinian-h">A product of my own.</h2>
+      <p class="sub"><strong>Papinian</strong> is an AI legal counsel for Croatian, EU, Austrian and Serbian law. It answers legal questions with citations back to the legislation and the case law behind them, and it tracks when each provision was in force rather than assuming today&rsquo;s text. I am a co-owner, on product and engineering: the ingestion and data-job layer, the law-consolidation engine and the lawyer review queue it feeds, and the CI and test setup.</p>
+      <ul class="tech"><li class="tk">Python</li><li class="tk">FastAPI</li><li class="tk">PostgreSQL</li><li class="tk">LangGraph</li><li class="tk">Kubernetes</li><li class="tk">AWS</li></ul>
+      <p class="build__link"><a href="https://papinian.ai">papinian.ai <span aria-hidden="true">&#8599;</span></a></p>
+    </div>
+  </section>
+
+  <section class="band" id="building" aria-labelledby="building-h">
+    <div class="wrap">
+      <p class="eyebrow"><span>03</span><span>Side projects</span></p>
       <h2 class="headline" id="building-h">Things I build after hours.</h2>
       <p class="sub">Open source and MIT licensed, written in Rust. Fast to start, light on memory.</p>
       <div class="builds">
@@ -141,10 +152,10 @@
     </div>
   </section>
 
-  <section class="band" id="projects" aria-labelledby="projects-h">
+  <section class="band band--alt" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
       <div class="eyebrow eyebrow--split">
-        <p class="eyebrow__l"><span>03</span><span>Projects</span></p>
+        <p class="eyebrow__l"><span>04</span><span>Projects</span></p>
       </div>
       <h2 class="headline" id="projects-h">Recent work.</h2>
       <div class="pgroup">
@@ -206,7 +217,7 @@
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact__grid">
       <div>
-        <p class="eyebrow"><span>04</span><span>Contact</span></p>
+        <p class="eyebrow"><span>05</span><span>Contact</span></p>
         <h2 id="contact-h">Let&rsquo;s talk.</h2>
         <p class="lede">Have a project or a question? Write to me. I work remotely or in Zagreb, in EU and US East Coast hours.</p>
         <a class="btn btn--accent btn--mail js-mail" href="#" data-u="domagoj" data-d="knez.dev" data-s="Project enquiry">
@@ -265,7 +276,7 @@
       "url": "https://knez.dev/",
       "image": "https://knez.dev/assets/portrait.jpg",
       "jobTitle": "Full-Stack Software Engineer",
-      "description": "Full-stack software engineer in Zagreb, Croatia. Thirteen years across telecom, e-commerce, payments, insurance, accounting SaaS and industrial AI. Works in Python, Django, FastAPI, TypeScript, React and Next.js, on AWS, Azure and GCP, and builds LLM agents with retrieval and tool calling. Product owner and lead engineer on the MontBlancAI industrial AI platform. Independent consultant since 2020, first as a sole trader and since 2023 through his own company, CoreTech d.o.o.",
+      "description": "Full-stack software engineer in Zagreb, Croatia. Thirteen years across telecom, e-commerce, payments, insurance, accounting SaaS and industrial AI. Works in Python, Django, FastAPI, TypeScript, React and Next.js, on AWS, Azure and GCP, and builds LLM agents with retrieval and tool calling. Product owner and lead engineer on the MontBlancAI industrial AI platform. Independent consultant since 2020, first as a sole trader and since 2023 through his own company, CoreTech d.o.o. Co-owner of Papinian, an AI legal counsel for Croatian, EU, Austrian and Serbian law.",
       "address": { "@type": "PostalAddress", "addressLocality": "Zagreb", "addressCountry": "HR" },
       "nationality": { "@type": "Country", "name": "Croatia" },
       "worksFor": { "@id": "https://knez.dev/#coretech" },
@@ -289,8 +300,17 @@
         { "@type": "Language", "name": "English" },
         { "@type": "Language", "name": "German" }
       ],
-      "knowsAbout": ["Python", "Django", "FastAPI", "TypeScript", "React", "Next.js", "Node.js", "Nest.js", "Rust", "Java", "Spring Boot", "PostgreSQL", "AWS", "Microsoft Azure", "Google Cloud Platform", "Terraform", "Docker", "Kubernetes", "microservices", "API design", "LLM agents", "retrieval-augmented generation", "Model Context Protocol", "Azure OpenAI", "pgvector", "product ownership", "e-commerce", "payment gateways", "insurance systems", "industrial AI", "ERP"],
+      "knowsAbout": ["Python", "Django", "FastAPI", "TypeScript", "React", "Next.js", "Node.js", "Nest.js", "Rust", "Java", "Spring Boot", "PostgreSQL", "AWS", "Microsoft Azure", "Google Cloud Platform", "Terraform", "Docker", "Kubernetes", "microservices", "API design", "LLM agents", "retrieval-augmented generation", "Model Context Protocol", "Azure OpenAI", "pgvector", "LangGraph", "legal technology", "product ownership", "e-commerce", "payment gateways", "insurance systems", "industrial AI", "ERP"],
       "sameAs": ["https://github.com/domknez", "https://www.linkedin.com/in/dknez"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://knez.dev/#papinian",
+      "name": "Papinian",
+      "url": "https://papinian.ai",
+      "applicationCategory": "LegalService",
+      "description": "AI legal counsel for Croatian, EU, Austrian and Serbian law. Answers legal questions with citations to the legislation and case law behind them, and tracks when each provision was in force. Domagoj Knez is a co-owner, working on product and engineering.",
+      "contributor": { "@id": "https://knez.dev/#person" }
     },
     {
       "@type": "SoftwareSourceCode",

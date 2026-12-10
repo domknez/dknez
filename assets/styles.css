@@ -222,6 +222,7 @@ main { display: block; }
 .build__body { font-size: 17px; line-height: 1.6; color: var(--fg2); }
 .build .tech { margin-top: auto; padding-top: 24px; }
 .build__link { margin-top: 18px; font-size: 15px; font-weight: 600; }
+#papinian .tech { margin-top: 30px; }
 
 /* ---------- projects ---------- */
 .pgroup { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; margin-top: 56px; }
