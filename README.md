@@ -20,6 +20,9 @@ files/
 tools/
   make-og.py        regenerates og.png (uv run tools/make-og.py)
   make-cv.py        regenerates the CV PDF (uv run tools/make-cv.py)
+  cv-variants.example.json
+                    format of CV variants; the real recipes are in
+                    tools/cv-variants.json, which is not committed
   fonts/            Urbanist and JetBrains Mono as static TTF weights,
                     used by make-cv.py and make-og.py so they match the site
 ```
@@ -148,3 +151,12 @@ Later deploys are just `npx wrangler deploy`. Check it with
 - **Privacy** — `privacy.html` is the GDPR notice and the company details CoreTech has to publish. Update it whenever a new service touches visitor data.
 - **Brand** is the coretech Fold mark: one band folded twice into a C. It lives once in `index.html` as an SVG `<symbol id="fold">`; each place that shows it sets `--mf` (front of the band) and `--mb` (back) in CSS.
 - **Colours** are bordeaux tone on tone: bordeaux `#8E1F2F`, oxblood `#2B0811`, wine `#62111F`. Light is the default; dark follows the OS unless the toggle says otherwise. Both sets of tokens sit at the top of `styles.css`.
+
+## CV variants
+
+`uv run tools/make-cv.py --variant <name>` builds a variant of the CV into
+`build/cv/` (ignored, never published). A variant only reorders, re-frames and
+expands what the site already says, so nothing in it contradicts knez.dev. With
+`--upload <jobs-scanner URL>` the PDF is added to jobs-scanner, which checks it
+against the published CV and the site. `--list` shows the variants.
+

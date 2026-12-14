@@ -6,12 +6,23 @@
 """Generate files/Domagoj_Knez_CV.pdf in the same visual language as knez.dev
 (coretech Fold, bordeaux tone on tone, Urbanist).
 
-    uv run tools/make-cv.py
+    uv run tools/make-cv.py                       # the published CV, files/
+    uv run tools/make-cv.py --variant ai          # a variant, build/cv/ (never published)
+    uv run tools/make-cv.py --variant ai --upload https://jobs.example
+    uv run tools/make-cv.py --list
+
+A variant only reorders, re-frames and expands what the site already says: every
+fact in it must be on knez.dev or in llms.txt (jobs-scanner checks that on upload).
 
 uv reads the dependencies above and builds a throwaway environment for them,
 so nothing is installed on the host. reportlab is pinned because the page is
 laid out by hand and a renderer change would move it.
 """
+import argparse
+import json
+import sys
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from reportlab.pdfgen import canvas as rl_canvas
 from reportlab.lib.pagesizes import A4
@@ -20,9 +31,50 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.utils import ImageReader
 
+# ───────────────────────── variants ─────────────────────────
+# Recipes over the same facts. Keys (all optional):
+#   name, focus       how jobs-scanner lists it and matches it to jobs (focus: words in job titles/stacks)
+#   tagline, profile  the line under the name and the Profile paragraph
+#   skills_first      skill groups to put first
+#   order             own work and projects to put first, by name
+#   more              text appended to an entry's description, by name
+#   tech              an entry's tech line replaced, by name
+#   brief             employers shown without their description (room for the rest)
+# Facts must come from the site; see the module docstring. The recipes live in
+# tools/cv-variants.json, which is not committed.
+VARIANTS_FILE = Path(__file__).resolve().parent / "cv-variants.json"
+# Kept out of git (this repo is public): see cv-variants.example.json for the format.
+VARIANTS = json.loads(VARIANTS_FILE.read_text()) if VARIANTS_FILE.exists() else {}
+
+ap = argparse.ArgumentParser(description="Generate the CV PDF.")
+ap.add_argument("--variant", choices=sorted(VARIANTS) or None, help="build a variant into build/cv/")
+ap.add_argument("--upload", metavar="URL", help="add the variant to jobs-scanner at this URL")
+ap.add_argument("--list", action="store_true", help="list the variants and exit")
+ARGS = ap.parse_args()
+if ARGS.list:
+    for key, v in VARIANTS.items():
+        print(f"{key:8} {v['name']:12} focus: {', '.join(v['focus'])}")
+    sys.exit(0)
+if ARGS.upload and not ARGS.variant:
+    sys.exit("--upload needs --variant: jobs-scanner syncs the published CV from the site itself")
+V = VARIANTS.get(ARGS.variant, {})
+
+
+def ordered(items, key=lambda item: item[0]):
+    """Items named in the variant's order first (in that order), the rest as they were."""
+    first = V.get("order", [])
+    rank = {n: i for i, n in enumerate(first)}
+    return sorted(items, key=lambda item: rank.get(key(item), len(first)))
+
+
+def more(name, desc):
+    extra = V.get("more", {}).get(name)
+    return f"{desc} {extra}" if extra else desc
+
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-OUT = ROOT / "files" / "Domagoj_Knez_CV.pdf"
+OUT = (ROOT / "build" / "cv" / f"{ARGS.variant}.pdf") if ARGS.variant else (ROOT / "files" / "Domagoj_Knez_CV.pdf")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 for name, file in [
@@ -74,8 +126,9 @@ TOP = H - 46
 BOTTOM = 44
 
 MULTIPAGE = False
+TAGLINE = V.get("tagline", "Full-Stack Software Engineer")
 c = rl_canvas.Canvas(str(OUT), pagesize=A4)
-c.setTitle("Domagoj Knez — Full-Stack Software Engineer")
+c.setTitle("Domagoj Knez — " + TAGLINE)
 c.setAuthor("Domagoj Knez")
 c.setSubject("Curriculum vitae")
 c.setKeywords("full-stack engineer, Python, Django, TypeScript, React, AWS, Zagreb")
@@ -162,7 +215,7 @@ c.drawString(sx, y, "Knez")
 y -= 17
 c.setFont("SansMed", 9)
 c.setFillColor(S_INK3)
-c.drawString(sx, y, "Full-Stack Software Engineer")
+c.drawString(sx, y, TAGLINE)
 y -= 26
 
 y = label(sx, y, "Contact", colour=S_INK3)
@@ -183,6 +236,8 @@ SKILLS = [
     ("Cloud & infra", "AWS, Azure, GCP, Cloudflare, Docker, Kubernetes, Terraform, Ansible"),
     ("Also", "REST, gRPC, SOAP, microservices, SAP Hybris, Camunda BPM"),
 ]
+_first = V.get("skills_first", [])
+SKILLS.sort(key=lambda s: _first.index(s[0]) if s[0] in _first else len(_first))
 for head, items in SKILLS:
     c.setFont("SansBold", 7.6)
     c.setFillColor(S_INK)
@@ -263,14 +318,17 @@ def block_height(lines_specs):
 # ───────────────────────── page 1: main column ─────────────────────────
 y = TOP
 y = label(CX, y, "Profile", CW)
-y = para(CX, y,
+PROFILE = V.get("profile",
          "Full-stack engineer, thirteen years across telecom, payments, insurance, SaaS and industrial AI. "
          "Python and Django on one side, TypeScript and React on the other. Now lead engineer and product "
-         "owner on an industrial AI platform.",
+         "owner on an industrial AI platform.")
+y = para(CX, y, PROFILE,
          "Sans", 8.1, INK2, CW, 10.8, 10)
 
 
 def company(y, name, role, dates, blurb=None):
+    if name in V.get("brief", []):
+        blurb = None
     # name + role + blurb + the tech line that follows the block
     need = 23 + (len(wrap(blurb, "Sans", 7.9, CW)) * 10.4 if blurb else 0) + 18
     if y - need < BOTTOM:
@@ -345,19 +403,23 @@ def oss(y, name, desc, tech):
     return para(CX + 11, y, tech, "Mono", 6.6, INK3, CW - 11, 8.4, 6)
 
 y = label(CX, y, "Own work", CW)
-y = oss(y, "Papinian",
+OWN = [
+    ("Papinian",
         "co-owner, product and engineering. AI legal counsel for Croatian and EU law, answering with citations "
         "to legislation and case law. Ingestion and data jobs, the consolidation engine and its review queue.",
-        "Python \u00b7 FastAPI \u00b7 PostgreSQL \u00b7 LangGraph \u00b7 Kubernetes \u00b7 papinian.ai")
-y = oss(y, "dust",
+        "Python \u00b7 FastAPI \u00b7 PostgreSQL \u00b7 LangGraph \u00b7 Kubernetes \u00b7 papinian.ai"),
+    ("dust",
         "music player for Deezer and a Navidrome library.",
-        "Rust \u00b7 AirPlay 2 \u00b7 github.com/domknez/dust")
-y = oss(y, "haze",
+        "Rust \u00b7 AirPlay 2 \u00b7 github.com/domknez/dust"),
+    ("haze",
         "IPTV player: M3U, Xtream Codes, an XMLTV guide with catch-up, VOD.",
-        "Rust \u00b7 FFmpeg \u00b7 github.com/domknez/haze")
-y = oss(y, "drift",
+        "Rust \u00b7 FFmpeg \u00b7 github.com/domknez/haze"),
+    ("drift",
         "lighter desktop client for Microsoft Teams chats and channels.",
-        "Rust \u00b7 WebSockets \u00b7 OAuth \u00b7 github.com/domknez/drift")
+        "Rust \u00b7 WebSockets \u00b7 OAuth \u00b7 github.com/domknez/drift"),
+]
+for name, desc, tech in ordered(OWN):
+    y = oss(y, name, more(name, desc), V.get("tech", {}).get(name, tech))
 y -= 3
 y = label(CX, y, "Experience", CW)
 
@@ -365,26 +427,30 @@ y = company(y, "CoreTech d.o.o.", "Owner & Consultant", "2020 — present",
             "Independent consultancy: sole trader from 2020, CoreTech d.o.o. since 2023. Long engagements, owning a slice of the product end to end.")
 y -= 2
 
-y = project(y, "MontBlancAI", "Lead engineer & product owner",
+PROJECTS = [
+    ("MontBlancAI", "Lead engineer & product owner",
             "Industrial AI platform for machine downtime and maintenance. Lead on the platform core, now "
             "across the other services too. Work on Alpinist, its LLM agent, and its MCP server.",
-            "Python · Django · Celery · React · pydantic-ai · MCP · pgvector · Azure · Docker")
-y = project(y, "Bondio", "Senior engineer",
+            "Python · Django · Celery · React · pydantic-ai · MCP · pgvector · Azure · Docker"),
+    ("Bondio", "Senior engineer",
             "eSIM connectivity API for travel businesses, IoT platforms and resellers, across 1000+ networks in 200+ "
             "countries. Backend services and the customer dashboard.",
-            "Nest.js · React · AWS · Terraform · Docker")
-y = project(y, "Tiketti", "Team lead",
+            "Nest.js · React · AWS · Terraform · Docker"),
+    ("Tiketti", "Team lead",
             "Event ticketing platform plus a block builder for vendor pages. Rebuilt the legacy translation tool "
             "into the monorepo and reworked S3 and R2 handling.",
-            "Node.js · Next.js · TypeScript · Hono · Cloudflare · AWS · Terraform · Docker")
-y = project(y, "Takeaway", "",
+            "Node.js · Next.js · TypeScript · Hono · Cloudflare · AWS · Terraform · Docker"),
+    ("Takeaway", "",
             "Mobile food and drink ordering system taken from MVP to production: backend refactoring, build and "
             "test pipelines, new features.",
-            "Node.js · Hapi · JavaScript · Vue.js · PostgreSQL · Redis · Docker")
-y = project(y, "Fondion", "",
+            "Node.js · Hapi · JavaScript · Vue.js · PostgreSQL · Redis · Docker"),
+    ("Fondion", "",
             "ERP for the construction industry. Python backend, React frontend optimisation, and the team's migration "
             "from hand-written SQL to the SQLAlchemy ORM.",
-            "Python · FastAPI · SQLAlchemy · Alembic · React · PostgreSQL · AWS · Docker")
+            "Python · FastAPI · SQLAlchemy · Alembic · React · PostgreSQL · AWS · Docker"),
+]
+for name, role, desc, tech in ordered(PROJECTS):
+    y = project(y, name, role, more(name, desc), V.get("tech", {}).get(name, tech))
 
 y = company(y, "FreshBooks", "Senior Software Engineer & Team Lead", "Jun 2021 — Nov 2024",
             "Django microservice with DRF fronting core services, serving REST APIs to two React applications. Moved "
@@ -417,3 +483,21 @@ if MULTIPAGE:
     c.drawString(M, BOTTOM, "Page %d" % c.getPageNumber())
 c.save()
 print("wrote", OUT, OUT.stat().st_size, "bytes")
+
+if ARGS.upload:
+    query = urllib.parse.urlencode({"name": V["name"], "focus": ",".join(V["focus"])})
+    req = urllib.request.Request(
+        ARGS.upload.rstrip("/") + "/api/cvs?" + query,
+        data=OUT.read_bytes(),
+        method="POST",
+        headers={"Content-Type": "application/pdf", "X-Requested-With": "jobs-scanner"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as res:
+            cv = json.load(res)
+    except urllib.error.HTTPError as error:
+        sys.exit(f"upload failed: {error.code} {json.load(error).get('message', '')}")
+    found = (cv.get("check") or {}).get("findings", [])
+    print(f"uploaded as \"{cv['name']}\"; check: {len(found)} to look at" if cv.get("check") else f"uploaded as \"{cv['name']}\" (not checked)")
+    for f in found:
+        print(f"  {f['kind']:13} {f['claim']}\n                {f['detail']}")

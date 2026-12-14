@@ -1,0 +1,30 @@
+{
+  "ai": {
+    "name": "AI / LLM",
+    "focus": [
+      "ai",
+      "llm",
+      "rag",
+      "agents"
+    ],
+    "tagline": "Full-Stack & AI Engineer",
+    "profile": "A profile paragraph that leads with the AI work the site describes.",
+    "skills_first": [
+      "AI",
+      "Backend"
+    ],
+    "order": [
+      "Papinian",
+      "MontBlancAI"
+    ],
+    "more": {
+      "Papinian": "One or two sentences the site already says about it."
+    },
+    "tech": {
+      "Papinian": "Python · FastAPI · PostgreSQL"
+    },
+    "brief": [
+      "Ericsson Nikola Tesla d.d."
+    ]
+  }
+}
