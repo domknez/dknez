@@ -3,16 +3,19 @@
 # requires-python = ">=3.11"
 # dependencies = ["reportlab==5.1.0"]
 # ///
-"""Generate files/Domagoj_Knez_CV.pdf in the same visual language as knez.dev
+"""Generate the CV PDF in the same visual language as knez.dev
 (coretech Fold, bordeaux tone on tone, Urbanist).
 
-    uv run tools/make-cv.py                       # the published CV, files/
-    uv run tools/make-cv.py --variant ai          # a variant, build/cv/ (never published)
+    uv run tools/make-cv.py                       # the main CV, build/cv/main.pdf
+    uv run tools/make-cv.py --variant ai          # a variant, build/cv/ai.pdf
+    uv run tools/make-cv.py --upload https://jobs.example
     uv run tools/make-cv.py --variant ai --upload https://jobs.example
     uv run tools/make-cv.py --list
 
-A variant only reorders, re-frames and expands what the site already says: every
-fact in it must be on knez.dev or in llms.txt (jobs-scanner checks that on upload).
+No CV is published: build/ is ignored and the site carries no PDF. The site is
+the only public source of these facts, so every fact in every CV must be on
+knez.dev or in llms.txt — that is what jobs-scanner checks it against on upload.
+A variant only reorders, re-frames and expands what the site already says.
 
 uv reads the dependencies above and builds a throwaway environment for them,
 so nothing is installed on the host. reportlab is pinned because the page is
@@ -47,16 +50,14 @@ VARIANTS_FILE = Path(__file__).resolve().parent / "cv-variants.json"
 VARIANTS = json.loads(VARIANTS_FILE.read_text()) if VARIANTS_FILE.exists() else {}
 
 ap = argparse.ArgumentParser(description="Generate the CV PDF.")
-ap.add_argument("--variant", choices=sorted(VARIANTS) or None, help="build a variant into build/cv/")
-ap.add_argument("--upload", metavar="URL", help="add the variant to jobs-scanner at this URL")
+ap.add_argument("--variant", choices=sorted(VARIANTS) or None, help="build a variant instead of the main CV")
+ap.add_argument("--upload", metavar="URL", help="add the built CV to jobs-scanner at this URL")
 ap.add_argument("--list", action="store_true", help="list the variants and exit")
 ARGS = ap.parse_args()
 if ARGS.list:
     for key, v in VARIANTS.items():
         print(f"{key:8} {v['name']:12} focus: {', '.join(v['focus'])}")
     sys.exit(0)
-if ARGS.upload and not ARGS.variant:
-    sys.exit("--upload needs --variant: jobs-scanner syncs the published CV from the site itself")
 V = VARIANTS.get(ARGS.variant, {})
 
 
@@ -74,7 +75,7 @@ def more(name, desc):
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-OUT = (ROOT / "build" / "cv" / f"{ARGS.variant}.pdf") if ARGS.variant else (ROOT / "files" / "Domagoj_Knez_CV.pdf")
+OUT = ROOT / "build" / "cv" / f"{ARGS.variant or 'main'}.pdf"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 for name, file in [
@@ -485,7 +486,10 @@ c.save()
 print("wrote", OUT, OUT.stat().st_size, "bytes")
 
 if ARGS.upload:
-    query = urllib.parse.urlencode({"name": V["name"], "focus": ",".join(V["focus"])})
+    params = {"name": V.get("name", "Main")}
+    if V.get("focus"):
+        params["focus"] = ",".join(V["focus"])
+    query = urllib.parse.urlencode(params)
     req = urllib.request.Request(
         ARGS.upload.rstrip("/") + "/api/cvs?" + query,
         data=OUT.read_bytes(),

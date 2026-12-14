@@ -15,11 +15,9 @@ assets/
   main.js
   portrait.jpg
   og.png            1200x630 social preview card
-files/
-  Domagoj_Knez_CV.pdf   one-page CV, generated from tools/make-cv.py
 tools/
   make-og.py        regenerates og.png (uv run tools/make-og.py)
-  make-cv.py        regenerates the CV PDF (uv run tools/make-cv.py)
+  make-cv.py        builds the CV PDF into build/cv/, which is never published
   cv-variants.example.json
                     format of CV variants; the real recipes are in
                     tools/cv-variants.json, which is not committed
@@ -72,7 +70,6 @@ Delete Namecheap's default *URL Redirect* / parking records first, or the A reco
 - [x] `assets/portrait.jpg`
 - [x] `assets/og.png` — regenerate with `uv run tools/make-og.py` if the photo or the strapline changes
 
-- [x] `files/Domagoj_Knez_CV.pdf`
 - [ ] GitHub and LinkedIn URLs in the contact section (currently `github.com/domknez`, `linkedin.com/in/dknez`)
 - [ ] Bump `lastmod` in `sitemap.xml` when you change the page
 
@@ -85,13 +82,22 @@ Delete Namecheap's default *URL Redirect* / parking records first, or the A reco
 - All content is server-rendered HTML with real `h1`/`h2`/`h3` structure — no JavaScript needed to read the page, which is what most AI crawlers require.
 - No email address in the markup, so it is also absent from structured data on purpose.
 
-## Regenerating the CV
+## Building the CV
 
-`tools/make-cv.py` draws the CV with ReportLab using the same fonts and Latte palette as the site, so the PDF and the page look like one thing. Text stays selectable and the fonts are embedded.
+The site publishes no CV. `tools/make-cv.py` builds it into `build/cv/`, which is
+ignored and never deployed; jobs-scanner keeps it from there and sends it out.
 
 ```sh
-uv run tools/make-cv.py
+uv run tools/make-cv.py                     # build/cv/main.pdf
+uv run tools/make-cv.py --upload <url>      # and add it to jobs-scanner as "Main"
 ```
+
+That makes the site the only public source of these facts, which is why every
+claim in a CV has to appear on the page or in `llms.txt`: jobs-scanner checks each
+CV against both on upload, and a recruiter reading the two side by side would see
+any gap.
+
+It draws the CV with ReportLab using the same fonts and palette as the site, so the PDF and the page look like one thing. Text stays selectable and the fonts are embedded.
 
 Both scripts in `tools/` carry their dependencies in a PEP 723 header, so `uv`
 builds a throwaway environment per script and nothing lands on the host Python.
@@ -154,9 +160,10 @@ Later deploys are just `npx wrangler deploy`. Check it with
 
 ## CV variants
 
-`uv run tools/make-cv.py --variant <name>` builds a variant of the CV into
-`build/cv/` (ignored, never published). A variant only reorders, re-frames and
-expands what the site already says, so nothing in it contradicts knez.dev. With
-`--upload <jobs-scanner URL>` the PDF is added to jobs-scanner, which checks it
-against the published CV and the site. `--list` shows the variants.
+`uv run tools/make-cv.py --variant <name>` builds a variant into
+`build/cv/<name>.pdf`. A variant only reorders, re-frames and expands what the
+site already says, so nothing in it contradicts knez.dev. With
+`--upload <jobs-scanner URL>` the PDF is added to jobs-scanner, which checks every
+claim in it against the site. Without `--variant` the main CV goes up as "Main",
+with no focus to match jobs on. `--list` shows the variants.
 
